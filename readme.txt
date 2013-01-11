@@ -1,0 +1,33 @@
+=== Google Language Translator ===
+Contributors: Rob Myrick
+Donate link: https://www.paypal.com/us/cgi-bin/webscr?cmd=_flow&SESSION=c6aycTLE8Qho4lN9-QgzmJQKxNrRLomhJQ8gEAM2t5EZc5enxqC4Dpii-1C&dispatch=5885d80a13c0db1f8e263663d3faee8d0b7e678a25d883d0fa72c947f193f8fd
+Plugin link: http://www.studio88design.com/plugins/google-language-translator
+Tags: language translator, language translate, google language translator, translation, translate, multi language
+Requires at least: 2.9
+Tested up to: 3.4.2
+stable tag: 1.1
+
+Welcome to Google Language Tranlator! This plugin allows you to insert the Google Language Translator tool anywhere on your website using shortcode.
+
+== Description ==
+
+Settings include: inline or vertical layout, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
+
+== Installation ==
+
+1. Download the zip folder named google-language-translator.zip
+2. Unzip the folder and put it in the plugins directory of your wordpress installation. (wp-content/plugins).
+3. Activate the plugin through the plugin window in the admin panel.
+4. Go to Settings > Google Language Translator, enable the plugin, and then choose your settings.
+5. Copy the shortcode and paste it into a page, post or widget.
+6. Do not use the shortcode twice on a single page - it will not work.
+
+== Frequently Asked Questions ==
+
+== Changelog ==
+
+1.1 The shortcode supplied on the settings page was updated to display '[google-translator]'.  
+
+== Screenshots ==
+
+1. Settings include: inline or vertical layout, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
