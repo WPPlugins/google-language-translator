@@ -7,7 +7,7 @@ Plugin Name: Google Language Translator
 
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
 
-Version: 1.1
+Version: 1.2
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Setting options include: layout style, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 
 Author: Rob Myrick
@@ -17,6 +17,7 @@ Author URI: http://www.studio88design.com/
 */
 
 
+add_filter('widget_text', 'do_shortcode');
 
 add_action('admin_menu', 'googlelanguagetranslator_menu_options');
 
