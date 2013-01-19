@@ -7,7 +7,7 @@ Plugin Name: Google Language Translator
 
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
 
-Version: 1.2
+Version: 1.3
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Setting options include: layout style, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 
 Author: Rob Myrick
@@ -27,27 +27,27 @@ add_shortcode( 'google-translator', 'google_translator_shortcode');
 
 function google_translator_shortcode() {
     if (get_option('googlelanguagetranslator_display')=='Vertical'){
-    echo googlelanguagetranslator_vertical();
+    return googlelanguagetranslator_vertical();
     }
 
     elseif(get_option('googlelanguagetranslator_display')=='Horizontal'){
-    echo googlelanguagetranslator_horizontal();
+    return googlelanguagetranslator_horizontal();
     }
    
     if (get_option('googlelanguagetranslator_toolbar')=='Yes'){
-    echo googlelanguagetranslator_toolbar_yes();
+    return googlelanguagetranslator_toolbar_yes();
     }
 
     elseif(get_option('googlelanguagetranslator_toolbar')=='No'){
-    echo googlelanguagetranslator_toolbar_no();
+    return googlelanguagetranslator_toolbar_no();
     }
   
     if (get_option('googlelanguagetranslator_showbranding')=='Yes'){
-    echo googlelanguagetranslator_showbranding_yes();
+    return googlelanguagetranslator_showbranding_yes();
     }
 
     elseif(get_option('googlelanguagetranslator_showbranding')=='No'){
-    echo googlelanguagetranslator_showbranding_no();
+    return googlelanguagetranslator_showbranding_no();
    }
   
 }
@@ -194,7 +194,7 @@ function googlelanguagetranslator_vertical(){
 	  }, \'google_translate_element\');
 	}
 	</script><script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>';
-		echo '<div>'.$str.'</div>';
+		return '<div>'.$str.'</div>';
 	}
 }
 
@@ -207,7 +207,7 @@ function googlelanguagetranslator_horizontal(){
 	  }, \'google_translate_element\');
 	}
 	</script><script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>';
-		echo '<div>'.$str.'</div>';
+		return '<div>'.$str.'</div>';
 	}
 }
 
@@ -220,7 +220,7 @@ function googlelanguagetranslator_toolbar_yes(){
 .goog-tooltip:hover {display: none !important;}
 .goog-text-highlight {background-color: transparent !important; border: none !important;box-shadow: none !important;}
 </style>';
-	echo $str;
+	return $str;
   }
 }
 
@@ -232,7 +232,7 @@ $str.='<style type="text/css">
 .goog-te-banner-frame{visibility:hidden !important;}
 body {top:0px !important;}
 </style>';
-	echo $str;
+	return $str;
   }
 }
 
@@ -245,7 +245,7 @@ function googlelanguagetranslator_showbranding_yes() {
 .goog-tooltip:hover {display: none !important;}
 .goog-text-highlight {background-color: transparent !important; border: none !important; box-shadow: none !important;}
 </style>';
-	echo $str;
+	return $str;
   }
 }
 
@@ -259,7 +259,7 @@ div.goog-te-gadget {color: transparent !important;}
 .goog-tooltip:hover {display: none !important;}
 .goog-text-highlight {background-color: transparent !important; border: none !important; box-shadow: none !important;}
 </style>';
-	echo $str;
+	return $str;
   }
 }
 
