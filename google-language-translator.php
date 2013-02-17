@@ -7,7 +7,7 @@ Plugin Name: Google Language Translator
 
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
 
-Version: 1.3
+Version: 1.4
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Setting options include: layout style, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 
 Author: Rob Myrick
@@ -40,16 +40,36 @@ function google_translator_shortcode() {
 
     elseif(get_option('googlelanguagetranslator_toolbar')=='No'){
     return googlelanguagetranslator_toolbar_no();
+	add_action ('wp_head','googlelanguagetranslator_toolbar_no');
     }
   
     if (get_option('googlelanguagetranslator_showbranding')=='Yes'){
     return googlelanguagetranslator_showbranding_yes();
+	add_action ('wp_head','googlelanguagetranslator_showbranding_yes');
     }
 
     elseif(get_option('googlelanguagetranslator_showbranding')=='No'){
     return googlelanguagetranslator_showbranding_no();
+	add_action ('wp_head','googlelanguagetranslator_showbranding_no');
    }
   
+}
+
+
+if (get_option('googlelanguagetranslator_toolbar')=='Yes') {
+  add_action ('wp_head','googlelanguagetranslator_toolbar_yes');
+}
+
+if (get_option('googlelanguagetranslator_toolbar')=='No') {
+  add_action ('wp_head','googlelanguagetranslator_toolbar_no');
+}
+
+if (get_option('googlelanguagetranslator_showbranding')=='Yes') {
+  add_action ('wp_head','googlelanguagetranslator_showbranding_yes');
+}
+
+if (get_option('googlelanguagetranslator_showbranding')=='No') {
+  add_action ('wp_head','googlelanguagetranslator_showbranding_no');
 }
 
 function googlelanguagetranslator_menu_options(){
@@ -212,54 +232,54 @@ function googlelanguagetranslator_horizontal(){
 }
 
 function googlelanguagetranslator_toolbar_yes(){
-  if(get_option('googlelanguagetranslator_active')==1) {
-	$str.='<style type="text/css">
+  if(get_option('googlelanguagetranslator_active')==1) { ?>
+<style type="text/css">
 #google_translate_element {color: transparent;}
 .goog-te-gadget .goog-te-combo {margin: 2px 0px !important;}
 .goog-tooltip {display: none !important;}
 .goog-tooltip:hover {display: none !important;}
 .goog-text-highlight {background-color: transparent !important; border: none !important;box-shadow: none !important;}
-</style>';
-	return $str;
+</style>
+<?php
   }
 }
 
 function googlelanguagetranslator_toolbar_no(){
-  if(get_option('googlelanguagetranslator_active')==1) {
-$str.='<style type="text/css">
-
-
+  if(get_option('googlelanguagetranslator_active')==1) { ?>
+<style type="text/css">
 .goog-te-banner-frame{visibility:hidden !important;}
 body {top:0px !important;}
-</style>';
-	return $str;
+</style>
+<?php
   }
 }
+
 
 function googlelanguagetranslator_showbranding_yes() {
-  if(get_option('googlelanguagetranslator_active')==1) {
-	$str.='<style type="text/css">
-
+  if(get_option('googlelanguagetranslator_active')==1) { ?>
+<style type="text/css">
 .goog-te-gadget .goog-te-combo {margin: 2px 0px !important;}
 .goog-tooltip {display: none !important;}
 .goog-tooltip:hover {display: none !important;}
 .goog-text-highlight {background-color: transparent !important; border: none !important; box-shadow: none !important;}
-</style>';
-	return $str;
+</style>
+<?php
   }
 }
 
+
+
 function googlelanguagetranslator_showbranding_no() {
-  if(get_option('googlelanguagetranslator_active')==1) {
-$str.='<style type="text/css">
-#google_translate_element a {display: none;}
-div.goog-te-gadget {color: transparent !important;}
+  if(get_option('googlelanguagetranslator_active')==1) { ?>
+<style type="text/css">
+#google_translate_element a {display: none !important;}
+.goog-te-gadget {color:transparent !important;}
 .goog-te-gadget .goog-te-combo {margin: 2px 0px !important;}
 .goog-tooltip {display: none !important;}
 .goog-tooltip:hover {display: none !important;}
 .goog-text-highlight {background-color: transparent !important; border: none !important; box-shadow: none !important;}
-</style>';
-	return $str;
+</style>
+<?php
   }
 }
 
