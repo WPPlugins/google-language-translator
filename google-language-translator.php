@@ -7,7 +7,7 @@ Plugin Name: Google Language Translator
 
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
 
-Version: 1.4
+Version: 1.5
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Setting options include: layout style, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 
 Author: Rob Myrick
@@ -76,6 +76,7 @@ function googlelanguagetranslator_menu_options(){
 	add_options_page('Google Language Translator', 'Google Language Translator', 'manage_options', 'googlelanguagetranslator-menu-options', 'googlelanguagetranslator_menu');
 	
 	if(isset($_POST['googlelanguagetranslator_update_options'])){
+	    update_option('googlelanguagetranslator_language',$_POST['googlelanguagetranslator_language']);
 		update_option('googlelanguagetranslator_display',$_POST['googlelanguagetranslator_display']);
 	    update_option('googlelanguagetranslator_toolbar',$_POST['googlelanguagetranslator_toolbar']);
 	    update_option('googlelanguagetranslator_showbranding',$_POST['googlelanguagetranslator_showbranding']);
@@ -102,6 +103,23 @@ function googlelanguagetranslator_menu(){
                 <td><input type="checkbox"  name="googlelanguagetranslator_active" id="googlelanguagetranslator_active" value="1" <?php if(get_option('googlelanguagetranslator_active')==1){echo "checked";}?> />
                 Click Here to Activate Google Language Translator</td>
               </tr>
+			  
+			  <tr>
+				<td>Choose the original language of your website</td>
+				<td>
+				<select name="googlelanguagetranslator_language" id="googlelanguagetranslator_language" style="width:100px">
+				  <option value="en" <?php if(get_option('googlelanguagetranslator_language')=='en'){echo "selected";}?>>English</option>
+				  <option value="es" <?php if(get_option('googlelanguagetranslator_language')=='es'){echo "selected";}?>>Spanish</option>
+				  <option value="fr" <?php if(get_option('googlelanguagetranslator_language')=='fr'){echo "selected";}?>>French</option>
+				  <option value="it" <?php if(get_option('googlelanguagetranslator_language')=='it'){echo "selected";}?>>Italian</option>
+				  <option value="da" <?php if(get_option('googlelanguagetranslator_language')=='da'){echo "selected";}?>>Danish</option>
+				  <option value="ja" <?php if(get_option('googlelanguagetranslator_language')=='ja'){echo "selected";}?>>Japanese</option>
+				  <option value="zh-CN" <?php if(get_option('googlelanguagetranslator_language')=='zh-CN'){echo "selected";}?>>Chinese</option>
+				  <option value="ru" <?php if(get_option('googlelanguagetranslator_language')=='ru') {echo "selected";}?>>Russian</option>
+				  </select>
+				</td>
+			  </tr>
+				  
 
               <tr>
                 <td width="25%">Display options:</td>
@@ -210,7 +228,7 @@ function googlelanguagetranslator_vertical(){
 		$str.='<div id="google_translate_element"></div><script>
 	function googleTranslateElementInit() {
 	  new google.translate.TranslateElement({
-		pageLanguage: \'en\'
+		pageLanguage: \''.get_option('googlelanguagetranslator_language').'\'
 	  }, \'google_translate_element\');
 	}
 	</script><script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>';
@@ -223,7 +241,7 @@ function googlelanguagetranslator_horizontal(){
 		$str.='<div id="google_translate_element"></div><script>
 	function googleTranslateElementInit() {
 	  new google.translate.TranslateElement({
-		pageLanguage: \'en\', layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+		pageLanguage: \''.get_option('googlelanguagtranslator_language').'\', layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
 	  }, \'google_translate_element\');
 	}
 	</script><script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>';

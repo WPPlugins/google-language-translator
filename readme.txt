@@ -2,10 +2,10 @@
 Contributors: Rob Myrick
 Donate link: https://www.paypal.com/us/cgi-bin/webscr?cmd=_flow&SESSION=c6aycTLE8Qho4lN9-QgzmJQKxNrRLomhJQ8gEAM2t5EZc5enxqC4Dpii-1C&dispatch=5885d80a13c0db1f8e263663d3faee8d0b7e678a25d883d0fa72c947f193f8fd
 Plugin link: http://www.studio88design.com/plugins/google-language-translator
-Tags: language translator, language translate, google language translator, translation, translate, multi language
+Tags: language translator, google translator, language translate, google, google language translator, translation, translate, multi language
 Requires at least: 2.9
 Tested up to: 3.51
-stable tag: 1.4
+stable tag: 1.5
 
 Welcome to Google Language Tranlator! This plugin allows you to insert the Google Language Translator tool anywhere on your website using shortcode.
 
@@ -33,6 +33,8 @@ Settings include: inline or vertical layout, hide/show Google toolbar, and hide/
 1.3 HTML display problem in the sidebar area now fixed. Previously, inserting the [google-translator] plugin into a text widget caused it to display above the widget, instead of inside of it.
 
 1.4 Corrected display problems associated with CSS styles not being placed correctly in wp_head.  
+
+1.5 Added "Original Language" support to the plugin settings, which allows the user to choose the original language of their website, which ultimately removes the original language as a choice in the language drop-down presented to website visitors.
 
 == Screenshots ==
 
