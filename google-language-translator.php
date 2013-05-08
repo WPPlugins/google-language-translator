@@ -1,29 +1,24 @@
 <?php
-
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 1.6
+Version: 1.7
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Setting options include: layout style, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
 */
 
-
-
-function toggle_dropdown_script() {
-  wp_enqueue_script( 'my-script', plugins_url('/language-dropdown.js',__FILE__), array('jquery'));
+function toggle_dropdown_script($hook_suffix) {
+  global $my_settings_page;
+  if ($my_settings_page == $hook_suffix) {
+    wp_enqueue_script( 'my-script', plugins_url('/language-dropdown.js',__FILE__), array('jquery'));
+	
+  if (get_option('googlelanguagetranslator_language_option')=='all') {
+    wp_register_style( 'settings.css', plugins_url('/settings.css', __FILE__), array(), '1.0', 'all' );
+    wp_enqueue_style( 'settings.css' );
+    }
+  }
 }
-add_action( 'admin_enqueue_scripts', 'toggle_dropdown_script' );
-
-function translator_style() {
-  if (get_option('googlelanguagetranslator_language_option')=='all') { ?>
-     <style type="text/css">
-	   label, .languages { display:none; }
-     </style>
-  <?php } 
-}
-add_action( 'admin_head', 'translator_style');
 
 add_filter('widget_text', 'do_shortcode');
 
@@ -81,7 +76,11 @@ if (get_option('googlelanguagetranslator_showbranding')=='No') {
 }
 
 function googlelanguagetranslator_menu_options(){
-	add_options_page('Google Language Translator', 'Google Language Translator', 'manage_options', 'googlelanguagetranslator-menu-options', 'googlelanguagetranslator_menu');
+    global $my_settings_page;
+    
+    add_action( 'admin_enqueue_scripts', 'toggle_dropdown_script');
+  
+    $my_settings_page = add_options_page('Google Language Translator', 'Google Language Translator', 'manage_options', 'googlelanguagetranslator-menu-options', 'googlelanguagetranslator_menu');
 	
 	if(isset($_POST['googlelanguagetranslator_update_options'])){
 	    update_option('googlelanguagetranslator_language',$_POST['googlelanguagetranslator_language']);
