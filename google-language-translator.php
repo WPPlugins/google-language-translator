@@ -2,8 +2,8 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 1.7
-Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Setting options include: layout style, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
+Version: 1.8
+Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
 */
@@ -207,7 +207,6 @@ function googlelanguagetranslator_menu(){
 			  </tr>
 			  
 			  <tr>
-				
 				<td colspan="2">
 				  <div class="languages" style="width:25%; float:left">
 					<?php $get_language_choices = get_option ('language_display_settings'); ?>
@@ -408,11 +407,17 @@ function googlelanguagetranslator_included_languages() {
 				  $items[] = $key;
 	            }
 			}
-	     $comma_separated = implode(",",array_values($items)); 
+	     $comma_separated = implode(",",array_values($items));
+	
+	if ( get_option('googlelanguagetranslator_display') == 'Vertical') {
 	     $lang .= 'includedLanguages:\''.$comma_separated.'\'';
 	     return $lang;
-       }	
-  }
+	} elseif ( get_option('googlelanguagetranslator_display') == 'Horizontal') {
+	     $lang .= 'includedLanguages:\''.$comma_separated.'\',';
+	     return $lang;
+	}
+  } 
+}
   
 function googlelanguagetranslator_vertical(){ 
     $language_choices = googlelanguagetranslator_included_languages();
@@ -434,7 +439,7 @@ function googlelanguagetranslator_horizontal(){
 		$str.='<div id="google_translate_element"></div><script>
 	function googleTranslateElementInit() {
 	  new google.translate.TranslateElement({
-		pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.', layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+		pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.' layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
 	  }, \'google_translate_element\');
 	}
 	</script><script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>';
@@ -491,5 +496,4 @@ function googlelanguagetranslator_showbranding_no() {
 <?php
   }
 }
-
 ?>
