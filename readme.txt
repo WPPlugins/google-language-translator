@@ -4,8 +4,8 @@ Donate link: https://www.paypal.com/us/cgi-bin/webscr?cmd=_flow&SESSION=c6aycTLE
 Plugin link: http://www.studio88design.com/plugins/google-language-translator
 Tags: language translator, google translator, language translate, google, google language translator, translation, translate, multi language
 Requires at least: 2.9
-Tested up to: 3.51
-stable tag: 1.8
+Tested up to: 3.52
+stable tag: 2.0
 
 Welcome to Google Language Tranlator! This plugin allows you to insert the Google Language Translator tool anywhere on your website using shortcode.
 
@@ -41,6 +41,24 @@ Settings include: inline or vertical layout, show/hide specific languages, hide/
 1.7 Modified google-language-translator.php so that jQuery and CSS styles were enqueued properly onto the settings page only. Previously, jQuery functionality and CSS styles were being added to all pages of the Wordpresss Dashboard, which was causing functionality and display issues for some users.
 
 1.8 Modified google-language-translator.php to display the correct output to the browser when horizontal layout is selected.  Previously, it was not displaying at all.
+
+1.9 
+
+- Added 7 flag image choices that, when clicked by website visitors, will change the language displayed, both on the website, AND in the drop-down box (flag language choices are limited to those provided in this plugin). 
+
+- Added 6 additional languages to the translator, as provided in Google's most recent updates ( new languages include Bosnian, Cebuano, Khmer, Marathi, Hmong, Javanese ).
+
+- Corrected a minor technical issue where the Czech option (on the backend) was incorrectly displaying the Croatian language on the front end.
+
+- Added jQuery functionality to the settings panel to improve the user experience.
+
+- Added an option for users to display/hide the flag images.
+
+- Added an option for users to display/hide the translate box when flags are displayed.
+
+- Removed the settings.css file - I found a better way of displaying the options without CSS.
+
+2.0 Corrected some immediate errors in the 1.9 update.
 
 == Screenshots ==
 

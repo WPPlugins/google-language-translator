@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 1.8
+Version: 2.0
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
@@ -11,14 +11,19 @@ Author URI: http://www.studio88design.com/
 function toggle_dropdown_script($hook_suffix) {
   global $my_settings_page;
   if ($my_settings_page == $hook_suffix) {
-    wp_enqueue_script( 'my-script', plugins_url('/language-dropdown.js',__FILE__), array('jquery'));
+    wp_enqueue_script( 'my-script', plugins_url('/admin.js',__FILE__), array('jquery'));
 	
-  if (get_option('googlelanguagetranslator_language_option')=='all') {
-    wp_register_style( 'settings.css', plugins_url('/settings.css', __FILE__), array(), '1.0', 'all' );
-    wp_enqueue_style( 'settings.css' );
-    }
+	//if (get_option('googlelanguagetranslator_language_option')=='all') {
+	//wp_register_style( 'settings.css', plugins_url('/settings.css', __FILE__), array(), '1.0', 'all' );
+	//wp_enqueue_style( 'settings.css' );
+	//}
   }
 }
+
+function flags() {
+    wp_enqueue_script( 'flags', plugins_url('/flags.js',__FILE__), array('jquery'));
+}
+add_action('wp_enqueue_scripts', 'flags');
 
 add_filter('widget_text', 'do_shortcode');
 
@@ -56,7 +61,15 @@ function google_translator_shortcode() {
     elseif(get_option('googlelanguagetranslator_showbranding')=='No'){
     return googlelanguagetranslator_showbranding_no();
 	add_action ('wp_head','googlelanguagetranslator_showbranding_no');
-   }
+	}
+}
+
+if (get_option('googlelanguagetranslator_translatebox') == 'no') {
+  add_action ('wp_head', 'googlelanguagetranslator_translatebox');
+}
+
+if (get_option('googlelanguagetranslator_flags') == 'hide_flags') {
+  add_action ('wp_head','googlelanguagetranslator_flags');
 }
 
 if (get_option('googlelanguagetranslator_toolbar')=='Yes') {
@@ -88,6 +101,8 @@ function googlelanguagetranslator_menu_options(){
 	    update_option('googlelanguagetranslator_toolbar',$_POST['googlelanguagetranslator_toolbar']);
 	    update_option('googlelanguagetranslator_showbranding',$_POST['googlelanguagetranslator_showbranding']);
 	    update_option('googlelanguagetranslator_language_option',$_POST['googlelanguagetranslator_language_option']);
+	    update_option('googlelanguagetranslator_flags', $_POST['googlelanguagetranslator_flags']);
+	    update_option('googlelanguagetranslator_translatebox', $_POST['googlelanguagetranslator_translatebox']);
 	}	
   
     if(isset($_POST['googlelanguagetranslator_update_options'])) {
@@ -100,8 +115,10 @@ function googlelanguagetranslator_menu_options(){
 	     $get_language_choices['eu'] = $_POST['eu'];
 	     $get_language_choices['be'] = $_POST['be'];
 	     $get_language_choices['bn'] = $_POST['bn'];
+	     $get_language_choices['bs'] = $_POST['bs'];
 	     $get_language_choices['bg'] = $_POST['bg'];
 	     $get_language_choices['ca'] = $_POST['ca'];
+	     $get_language_choices['ceb'] = $_POST['ceb'];
 	     $get_language_choices['zh-CN'] = $_POST['zh-CN'];
 	     $get_language_choices['zh-TW'] = $_POST['zh-TW'];
 	     $get_language_choices['cs'] = $_POST['cs'];
@@ -122,13 +139,16 @@ function googlelanguagetranslator_menu_options(){
 	     $get_language_choices['ht'] = $_POST['ht'];
 	     $get_language_choices['iw'] = $_POST['iw'];
 	     $get_language_choices['hi'] = $_POST['hi'];
+	     $get_language_choices['hmn'] = $_POST['hmn'];
 	     $get_language_choices['hu'] = $_POST['hu'];
 	     $get_language_choices['is'] = $_POST['is'];
 	     $get_language_choices['id'] = $_POST['id'];
 	     $get_language_choices['ga'] = $_POST['ga'];
 	     $get_language_choices['it'] = $_POST['it'];
 	     $get_language_choices['ja'] = $_POST['ja'];
+	     $get_language_choices['jw'] = $_POST['jw'];
 	     $get_language_choices['kn'] = $_POST['kn'];
+	     $get_language_choices['km'] = $_POST['km'];
 	     $get_language_choices['ko'] = $_POST['ko'];
 	     $get_language_choices['lo'] = $_POST['lo'];
 	     $get_language_choices['la'] = $_POST['la'];
@@ -137,6 +157,7 @@ function googlelanguagetranslator_menu_options(){
 	     $get_language_choices['mk'] = $_POST['mk'];
 	     $get_language_choices['ms'] = $_POST['ms'];
 	     $get_language_choices['mt'] = $_POST['mt'];
+	     $get_language_choices['mr'] = $_POST['mr'];
 	     $get_language_choices['no'] = $_POST['no'];
 	     $get_language_choices['fa'] = $_POST['fa'];
 	     $get_language_choices['pl'] = $_POST['pl'];
@@ -160,7 +181,21 @@ function googlelanguagetranslator_menu_options(){
 	     $get_language_choices['yi'] = $_POST['yi'];
          update_option('language_display_settings', $get_language_choices); 
     }
+  
+    if(isset($_POST['googlelanguagetranslator_update_options'])) {
+	     $get_flag_choices = get_option ('flag_display_settings');
+	     $get_flag_choices['flag-zh-CN'] = $_POST['flag-zh-CN'];
+	     $get_flag_choices['flag-en'] = $_POST['flag-en'];
+	     $get_flag_choices['flag-fr'] = $_POST['flag-fr'];
+	     $get_flag_choices['flag-de'] = $_POST['flag-de'];
+	     $get_flag_choices['flag-it'] = $_POST['flag-it'];
+	     $get_flag_choices['flag-es'] = $_POST['flag-es'];
+	     $get_flag_choices['flag-da'] = $_POST['flag-da'];
+         update_option('flag_display_settings', $get_flag_choices); 
+    }
 }
+
+
 
 function googlelanguagetranslator_menu(){
 	if (!current_user_can('manage_options'))  {
@@ -177,7 +212,7 @@ function googlelanguagetranslator_menu(){
             <?php wp_nonce_field('update-options');?>
             <table width="100%" border="0" cellspacing="8" cellpadding="0" class="form-table">
               <tr>
-				<td style="width:30%">Plugin Status:</td>
+				<td style="width:45%">Plugin Status:</td>
 				<td><input class="activate" type="checkbox"  name="googlelanguagetranslator_active" id="googlelanguagetranslator_active" value="1" <?php if(get_option('googlelanguagetranslator_active')==1){echo "checked";}?> />
                 Click Here to Activate Google Language Translator</td>
               </tr>
@@ -185,7 +220,7 @@ function googlelanguagetranslator_menu(){
 			  <tr>
 				<td>Choose the original language of your website</td>
 				<td>
-				<select name="googlelanguagetranslator_language" id="googlelanguagetranslator_language" style="width:100px">
+				<select name="googlelanguagetranslator_language" id="googlelanguagetranslator_language" style="width:170px">
 				  <option value="en" <?php if(get_option('googlelanguagetranslator_language')=='en'){echo "selected";}?>>English</option>
 				  <option value="es" <?php if(get_option('googlelanguagetranslator_language')=='es'){echo "selected";}?>>Spanish</option>
 				  <option value="fr" <?php if(get_option('googlelanguagetranslator_language')=='fr'){echo "selected";}?>>French</option>
@@ -199,7 +234,7 @@ function googlelanguagetranslator_menu(){
 			  </tr>
 			  
 			  <tr>
-				<td>What translation languages will you display to website visitors?</td>
+				<td>What translation languages will you display to website visitors?<br/>(Note: To show flags you must choose "All Languages")</td>
 				<td>
 				  <input type="radio" name="googlelanguagetranslator_language_option" id="googlelanguagetranslator_language_option" value="all" <?php if(get_option('googlelanguagetranslator_language_option')=='all'){echo "checked";}?>/> All Languages<br/>
 				  <input type="radio" name="googlelanguagetranslator_language_option" id="googlelanguagetranslator_language_option" value="specific" <?php if(get_option('googlelanguagetranslator_language_option')=='specific'){echo "checked";}?>/> Specific Languages
@@ -217,13 +252,15 @@ function googlelanguagetranslator_menu(){
                     <div><input type="checkbox" name="az" value="1"<?php checked( isset ( $get_language_choices['az'] ) ); ?> /> Azerbaijani</div>                  
                     <div><input type="checkbox" name="eu" value="1"<?php checked( isset ( $get_language_choices['eu'] ) ); ?> /> Basque</div>                    
                     <div><input type="checkbox" name="be" value="1"<?php checked( isset ( $get_language_choices['be'] ) ); ?> /> Belarusian</div>                    
-                    <div><input type="checkbox" name="bn" value="1"<?php checked( isset ( $get_language_choices['bn'] ) ); ?> /> Bengali</div>                    
+                    <div><input type="checkbox" name="bn" value="1"<?php checked( isset ( $get_language_choices['bn'] ) ); ?> /> Bengali</div> 
+					<div><input type="checkbox" name="bs" value="1"<?php checked( isset ( $get_language_choices['bs'] ) ); ?> /> Bosnian</div> 
                     <div><input type="checkbox" name="bg" value="1"<?php checked( isset ( $get_language_choices['bg'] ) ); ?> /> Bulgarian</div>                    
-                    <div><input type="checkbox" name="ca" value="1"<?php checked( isset ( $get_language_choices['ca'] ) ); ?> /> Catalan</div>                    
+                    <div><input type="checkbox" name="ca" value="1"<?php checked( isset ( $get_language_choices['ca'] ) ); ?> /> Catalan</div> 
+					<div><input type="checkbox" name="ceb" value="1"<?php checked( isset ( $get_language_choices['ceb'] ) ); ?> /> Cebuano</div>
                     <div><input type="checkbox" name="zh-CN" value="1"<?php checked( isset ( $get_language_choices['zh-CN'] ) ); ?> /> Chinese</div>                    
                     <div><input type="checkbox" name="zh-TW" value="1"<?php checked( isset ( $get_language_choices['zh-TW'] ) ); ?> /> Chinese (Han)</div>                    
-                    <div><input type="checkbox" name="cs" value="1"<?php checked( isset ( $get_language_choices['cs'] ) ); ?> /> Croatian</div>                    
-                    <div><input type="checkbox" name="hr" value="1"<?php checked( isset ( $get_language_choices['hr'] ) ); ?> /> Czech</div>                    			
+                    <div><input type="checkbox" name="hr" value="1"<?php checked( isset ( $get_language_choices['hr'] ) ); ?> /> Croatian</div>                    
+                    <div><input type="checkbox" name="cs" value="1"<?php checked( isset ( $get_language_choices['cs'] ) ); ?> /> Czech</div>                    			
                     <div><input type="checkbox" name="da" value="1"<?php checked( isset ( $get_language_choices['da'] ) ); ?> /> Danish</div>                    
                     <div><input type="checkbox" name="nl" value="1"<?php checked( isset ( $get_language_choices['nl'] ) ); ?> /> Dutch</div>                    				
                     <div><input type="checkbox" name="en" value="1"<?php checked( isset ( $get_language_choices['en'] ) ); ?> /> English</div>   
@@ -242,17 +279,20 @@ function googlelanguagetranslator_menu(){
                     <div><input type="checkbox" name="gu" value="1"<?php checked( isset ( $get_language_choices['gu'] ) ); ?> /> Gujarati</div>       
                     <div><input type="checkbox" name="ht" value="1"<?php checked( isset ( $get_language_choices['ht'] ) ); ?> /> Haitian</div>                     			
                     <div><input type="checkbox" name="iw" value="1"<?php checked( isset ( $get_language_choices['iw'] ) ); ?> /> Hebrew</div>                  
-                    <div><input type="checkbox" name="hi" value="1"<?php checked( isset ( $get_language_choices['hi'] ) ); ?> /> Hindi</div>          
+                    <div><input type="checkbox" name="hi" value="1"<?php checked( isset ( $get_language_choices['hi'] ) ); ?> /> Hindi</div>    
+					<div><input type="checkbox" name="hmn" value="1"<?php checked( isset ( $get_language_choices['hmn'] ) ); ?> /> Hmong</div>
                     <div><input type="checkbox" name="hu" value="1"<?php checked( isset ( $get_language_choices['hu'] ) ); ?> /> Hungarian</div>               
                     <div><input type="checkbox" name="is" value="1"<?php checked( isset ( $get_language_choices['is'] ) ); ?> /> Icelandic</div>                 
                     <div><input type="checkbox" name="id" value="1"<?php checked( isset ( $get_language_choices['id'] ) ); ?> /> Indonesian</div>                   
                     <div><input type="checkbox" name="ga" value="1"<?php checked( isset ( $get_language_choices['ga'] ) ); ?> /> Irish</div>  
+					<div><input type="checkbox" name="it" value="1"<?php checked( isset ( $get_language_choices['it'] ) ); ?> /> Italian</div>
 				</div>
 				  
-				  <div class="languages" style="width:25%; float:left">
-                    <div><input type="checkbox" name="it" value="1"<?php checked( isset ( $get_language_choices['it'] ) ); ?> /> Italian</div>                      
-                    <div><input type="checkbox" name="ja" value="1"<?php checked( isset ( $get_language_choices['ja'] ) ); ?> /> Japanese</div>                   
-                    <div><input type="checkbox" name="kn" value="1"<?php checked( isset ( $get_language_choices['kn'] ) ); ?> /> Kannada</div>                     
+				  <div class="languages" style="width:25%; float:left">   
+                    <div><input type="checkbox" name="ja" value="1"<?php checked( isset ( $get_language_choices['ja'] ) ); ?> /> Japanese</div>   
+					<div><input type="checkbox" name="jw" value="1"<?php checked( isset ( $get_language_choices['jw'] ) ); ?> /> Javanese</div>
+                    <div><input type="checkbox" name="kn" value="1"<?php checked( isset ( $get_language_choices['kn'] ) ); ?> /> Kannada</div> 
+					<div><input type="checkbox" name="km" value="1"<?php checked( isset ( $get_language_choices['km'] ) ); ?> /> Khmer</div>
                     <div><input type="checkbox" name="ko" value="1"<?php checked( isset ( $get_language_choices['ko'] ) ); ?> /> Korean</div>                    
                     <div><input type="checkbox" name="lo" value="1"<?php checked( isset ( $get_language_choices['lo'] ) ); ?> /> Lao</div>                     
                     <div><input type="checkbox" name="la" value="1"<?php checked( isset ( $get_language_choices['la'] ) ); ?> /> Latin</div>                    
@@ -260,7 +300,8 @@ function googlelanguagetranslator_menu(){
                     <div><input type="checkbox" name="lt" value="1"<?php checked( isset ( $get_language_choices['lt'] ) ); ?> /> Lithuanian</div>                  
                     <div><input type="checkbox" name="mk" value="1"<?php checked( isset ( $get_language_choices['mk'] ) ); ?> /> Macedonian</div>                    
                     <div><input type="checkbox" name="ms" value="1"<?php checked( isset ( $get_language_choices['ms'] ) ); ?> /> Malay</div>       
-                    <div><input type="checkbox" name="mt" value="1"<?php checked( isset ( $get_language_choices['mt'] ) ); ?> /> Maltese</div>                     			
+                    <div><input type="checkbox" name="mt" value="1"<?php checked( isset ( $get_language_choices['mt'] ) ); ?> /> Maltese</div>
+					<div><input type="checkbox" name="mr" value="1"<?php checked( isset ( $get_language_choices['mr'] ) ); ?> /> Marathi</div>   
                     <div><input type="checkbox" name="no" value="1"<?php checked( isset ( $get_language_choices['no'] ) ); ?> /> Norwegian</div>                  
                     <div><input type="checkbox" name="fa" value="1"<?php checked( isset ( $get_language_choices['fa'] ) ); ?> /> Persian</div>          
                     <div><input type="checkbox" name="pl" value="1"<?php checked( isset ( $get_language_choices['pl'] ) ); ?> /> Polish</div>               
@@ -292,11 +333,50 @@ function googlelanguagetranslator_menu(){
 				
 				</td>
 			  </tr>
+			  
+			  <tr>
+				<td class="choose_flags_intro">Show flag images?<br/>(Display up to 7 flags above the translator)</td>
+				<td class="choose_flags_intro">
+				  <input type="radio" name="googlelanguagetranslator_flags" id="googlelanguagetranslator_flags" value="show_flags" <?php if(get_option('googlelanguagetranslator_flags')=='show_flags'){echo "checked";}?>/> Yes, show flag images<br/>
+				  <input type="radio" name="googlelanguagetranslator_flags" id="googlelanguagetranslator_flags" value="hide_flags" <?php if(get_option('googlelanguagetranslator_flags')=='hide_flags'){echo "checked";}?>/> No, hide flag images
+				</td>
+			  </tr>
+			  
+			  <tr>
+				<td class="choose_flags">Choose the flags you want to display:</td>
+				
+				<td class="choose_flags">
+				  <div class="flagdisplay">
+					<?php $get_flag_choices = get_option ('flag_display_settings'); ?>
+					<div><input type="checkbox" name="flag-zh-CN" value="1"<?php checked( isset ( $get_flag_choices['flag-zh-CN'] ) ); ?> /> Chinese</div>                                        				
+                    <div><input type="checkbox" name="flag-en" value="1"<?php checked( isset ( $get_flag_choices['flag-en'] ) ); ?> /> English</div>   					
+                    <div><input type="checkbox" name="flag-fr" value="1"<?php checked( isset ( $get_flag_choices['flag-fr'] ) ); ?> /> French</div>                                        
+                    <div><input type="checkbox" name="flag-de" value="1"<?php checked( isset ( $get_flag_choices['flag-de'] ) ); ?> /> German</div>                  
+                    <div><input type="checkbox" name="flag-it" value="1"<?php checked( isset ( $get_flag_choices['flag-it'] ) ); ?> /> Italian</div>                      
+                    <div><input type="checkbox" name="flag-es" value="1"<?php checked( isset ( $get_flag_choices['flag-es'] ) ); ?> /> Spanish</div>
+					<div><input type="checkbox" name="flag-da" value="1"<?php checked( isset ( $get_flag_choices['flag-da'] ) ); ?> /> Danish</div>
+				  
+				  </div>
+				  
+			<div style="clear:both"></div>
+			
+				</td>
+			  </tr>
+			  
+			  <tr>
+				<td>Show translate box?</td>
+				<td>
+				  <select name="googlelanguagetranslator_translatebox" id="googlelanguagetranslator_translatebox" style="width:170px">
+				    <option value="yes" <?php if(get_option('googlelanguagetranslator_translatebox')=='yes'){echo "selected";}?>>Yes, show language box</option>
+				    <option value="no" <?php if(get_option('googlelanguagetranslator_translatebox')=='no'){echo "selected";}?>>No, hide language box</option>
+				  </select>
+				</td>
+			  </tr>
 				  
               <tr>
                 <td>Display options:</td>
                 <td>
-                <select name="googlelanguagetranslator_display" id="googlelanguagetranslator_display" style="width:100px;">
+                <select name="googlelanguagetranslator_display" id="googlelanguagetranslator_display" style="width:170px;">
                 <option value="Vertical" <?php if(get_option('googlelanguagetranslator_display')=='Vertical'){echo "selected";}?>>Vertical</option>
                 <option value="Horizontal" <?php if(get_option('googlelanguagetranslator_display')=='Horizontal'){echo "selected";}?>>Horizontal</option>
                 </select>                </td>
@@ -305,7 +385,7 @@ function googlelanguagetranslator_menu(){
               <tr>
                 <td>Show Google Toolbar?</td>
                 <td>
-                <select name="googlelanguagetranslator_toolbar" id="googlelanguagetranslator_toolbar" style="width:100px;">
+                <select name="googlelanguagetranslator_toolbar" id="googlelanguagetranslator_toolbar" style="width:170px;">
                 <option value="Yes" <?php if(get_option('googlelanguagetranslator_toolbar')=='Yes'){echo "selected";}?>>Yes</option>
                 <option value="No" <?php if(get_option('googlelanguagetranslator_toolbar')=='No'){echo "selected";}?>>No</option>
                 </select>                </td>
@@ -314,7 +394,7 @@ function googlelanguagetranslator_menu(){
               <tr>
                 <td>Show Google Branding?</td>
                 <td>
-                <select name="googlelanguagetranslator_showbranding" id="googlelanguagetranslator_showbranding" style="width:100px;">
+                <select name="googlelanguagetranslator_showbranding" id="googlelanguagetranslator_showbranding" style="width:170px;">
                 <option value="Yes" <?php if(get_option('googlelanguagetranslator_showbranding')=='Yes'){echo "selected";}?>>Yes</option>
                 <option value="No" <?php if(get_option('googlelanguagetranslator_showbranding')=='No'){echo "selected";}?>>No</option>
                 </select>                </td>
@@ -410,7 +490,7 @@ function googlelanguagetranslator_included_languages() {
 	     $comma_separated = implode(",",array_values($items));
 	
 	if ( get_option('googlelanguagetranslator_display') == 'Vertical') {
-	     $lang .= 'includedLanguages:\''.$comma_separated.'\'';
+	     $lang .= 'includedLanguages:\''.$comma_separated.'\',';
 	     return $lang;
 	} elseif ( get_option('googlelanguagetranslator_display') == 'Horizontal') {
 	     $lang .= 'includedLanguages:\''.$comma_separated.'\',';
@@ -422,27 +502,71 @@ function googlelanguagetranslator_included_languages() {
 function googlelanguagetranslator_vertical(){ 
     $language_choices = googlelanguagetranslator_included_languages();
 	if(get_option('googlelanguagetranslator_active')==1){
-		$str.='<div id="google_translate_element"></div><script>
-	function googleTranslateElementInit() {
-	  new google.translate.TranslateElement({
-		pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.'
-	  }, \'google_translate_element\');
-	}
-	</script><script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>';
+	  $str.= '<div id="flags">
+         <a href="#" onclick="doGoogleLanguageTranslator(\'en|en\');return false;" title="English" class="flag english"></a>
+            
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|es\');return false;" title="Spanish" class="flag spanish"></a>
+            
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|fr\');return false;" title="French" class="flag french"></a>
+             
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|it\');return false;" title="Italian" class="flag italian"></a>
+            
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|de\');return false;" title="German" class="flag german"></a>
+           
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|da\');return false;" title="Danish" class="flag danish"></a>
+           
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|zh-CN\');return false;" title="Chinese" class="flag chinese"></a>
+                       
+         </div>
+<script type="text/javascript">
+         function GoogleLanguageTranslatorInit() { 
+         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.'autoDisplay: false }, \'google_language_translator\'); }
+              </script><script type="text/javascript" src="http://translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>
+            <div id="google_language_translator"></div>';
+	  // $str.='<div id="google_translate_element"></div><script>
+	  //function googleTranslateElementInit() {
+	  //new google.translate.TranslateElement({
+	  //pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.'
+	  //}, \'google_translate_element\');
+	  //}
+	  //</script><script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>';
 		return '<div>'.$str.'</div>';
 	}
 }
 
 function googlelanguagetranslator_horizontal(){
-    $language_choices = googlelanguagetranslator_included_languages();
+  $language_choices = googlelanguagetranslator_included_languages();
 	if(get_option('googlelanguagetranslator_active')==1){
-		$str.='<div id="google_translate_element"></div><script>
-	function googleTranslateElementInit() {
-	  new google.translate.TranslateElement({
-		pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.' layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
-	  }, \'google_translate_element\');
-	}
-	</script><script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>';
+	  $str.= '<div id="flags">
+         <a href="#" onclick="doGoogleLanguageTranslator(\'en|en\');return false;" title="English" class="flag english"></a>
+            
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|es\');return false;" title="Spanish" class="flag spanish"></a>
+            
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|fr\');return false;" title="French" class="flag french"></a>
+             
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|it\');return false;" title="Italian" class="flag italian"></a>
+            
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|de\');return false;" title="German" class="flag german"></a>
+           
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|da\');return false;" title="Danish" class="flag danish"></a>
+           
+<a href="#" onclick="doGoogleLanguageTranslator(\'en|zh-CN\');return false;" title="Chinese" class="flag chinese"></a>
+                       
+         </div>
+<script type="text/javascript">
+         function GoogleLanguageTranslatorInit() { 
+         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.' layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL }, \'google_language_translator\'); }
+              </script><script type="text/javascript" src="http://translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>
+            <div id="google_language_translator"></div>';
+  //$language_choices = googlelanguagetranslator_included_languages();
+  //if(get_option('googlelanguagetranslator_active')==1){
+  //	$str.='<div id="google_translate_element"></div><script>
+  //function googleTranslateElementInit() {
+  //  new google.translate.TranslateElement({
+  //	pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.' layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+  //  }, \'google_translate_element\');
+  //}
+  //</script><script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>';
 		return '<div>'.$str.'</div>';
 	}
 }
@@ -450,7 +574,7 @@ function googlelanguagetranslator_horizontal(){
 function googlelanguagetranslator_toolbar_yes(){
   if(get_option('googlelanguagetranslator_active')==1) { ?>
 <style type="text/css">
-#google_translate_element {color: transparent;}
+#google_language_translator {color: transparent;}
 .goog-te-gadget .goog-te-combo {margin: 2px 0px !important;}
 .goog-tooltip {display: none !important;}
 .goog-tooltip:hover {display: none !important;}
@@ -483,10 +607,28 @@ function googlelanguagetranslator_showbranding_yes() {
   }
 }
 
+function googlelanguagetranslator_flags() {
+  if(get_option('googlelanguagetranslator_active') ==1) { ?>
+<style type="text/css">
+  #flags { display:none; }
+</style>
+<?php 
+  }
+}
+
+function googlelanguagetranslator_translatebox() {
+  if(get_option('googlelanguagetranslator_active') ==1) { ?>
+<style type="text/css">
+  #google_language_translator { display:none; }
+</style>
+<?php 
+  }
+}
+
 function googlelanguagetranslator_showbranding_no() {
   if(get_option('googlelanguagetranslator_active')==1) { ?>
 <style type="text/css">
-#google_translate_element a {display: none !important;}
+#google_language_translator a {display: none !important;}
 .goog-te-gadget {color:transparent !important;}
 .goog-te-gadget .goog-te-combo {margin: 2px 0px !important;}
 .goog-tooltip {display: none !important;}
@@ -496,4 +638,82 @@ function googlelanguagetranslator_showbranding_no() {
 <?php
   }
 }
-?>
+
+function googlelanguagetranslator_flags_display() { ?>
+  <style type="text/css">
+	#flags a { display:inline-block; width:16px; height:12px; }
+  </style>
+	<?php $get_flag_choices = get_option ('flag_display_settings'); 
+ 
+  
+         if ( isset ( $get_flag_choices['flag-zh-CN'] ) && (get_option('googlelanguagetranslator_language_option')=='all') ) { ?>
+          <style type="text/css">
+	        #flags a.chinese { background:url("<?php echo plugins_url(); ?>/google-language-translator/images/china.png") 0px -1px no-repeat; }
+          </style>
+<?php } else { ?>
+          <style type="text/css">
+			#flags a.chinese { display:none; }
+          </style>
+	     <?php } 
+	   
+	     if ( isset ( $get_flag_choices['flag-en'] ) && (get_option('googlelanguagetranslator_language_option')=='all') ) { ?>
+		  <style type="text/css">
+	        #flags a.english { background:url("<?php echo plugins_url(); ?>/google-language-translator/images/united-states.png") 0px -1px no-repeat; }
+          </style>
+	     <?php } else { ?>
+          <style type="text/css">
+			#flags a.english { display:none; }
+          </style>
+	     <?php } 
+												   
+	     if ( isset ( $get_flag_choices['flag-fr'] ) && (get_option('googlelanguagetranslator_language_option')=='all') ) { ?>     
+          <style type="text/css">
+	        #flags a.french { background:url("<?php echo plugins_url(); ?>/google-language-translator/images/france.png") 0px -1px no-repeat; }
+          </style>
+	     <?php } else { ?>
+          <style type="text/css">
+			#flags a.french { display:none; }
+          </style>
+	     <?php } 
+												   
+	     if ( isset ( $get_flag_choices['flag-de'] ) && (get_option('googlelanguagetranslator_language_option')=='all') ) { ?>    
+          <style type="text/css">
+	        #flags a.german { background:url("<?php echo plugins_url(); ?>/google-language-translator/images/germany.png") 0px -1px no-repeat; }
+          </style>
+	     <?php } else { ?>
+          <style type="text/css">
+			#flags a.german { display:none; }
+          </style>
+	     <?php } 
+												   
+	     if ( isset ( $get_flag_choices['flag-it'] ) && (get_option('googlelanguagetranslator_language_option')=='all') ) { ?> 
+          <style type="text/css">
+	        #flags a.italian { background:url("<?php echo plugins_url(); ?>/google-language-translator/images/italy.png") 0px -1px no-repeat; }
+          </style>
+	     <?php } else { ?>
+          <style type="text/css">
+			#flags a.italian { display:none; }
+          </style>
+	     <?php } 
+												   
+	     if ( isset ( $get_flag_choices['flag-es'] ) && (get_option('googlelanguagetranslator_language_option')=='all') ) { ?>
+          <style type="text/css">
+		    #flags a.spanish { background:url("<?php echo plugins_url(); ?>/google-language-translator/images/spain.png") 0px -1px no-repeat; }
+          </style>
+	     <?php } else { ?>
+          <style type="text/css">
+			#flags a.spanish { display:none; }
+          </style>
+	     <?php } 
+												   
+	     if ( isset ( $get_flag_choices['flag-da'] ) && (get_option('googlelanguagetranslator_language_option')=='all') ) { ?>
+          <style type="text/css">
+            #flags a.danish { background:url("<?php echo plugins_url(); ?>/google-language-translator/images/denmark.png") 0px -1px no-repeat; }
+          </style>
+         <?php } else { ?>
+          <style type="text/css">
+			#flags a.danish { display:none; }
+          </style>
+	     <?php } 
+     } 
+add_action('wp_head','googlelanguagetranslator_flags_display');
