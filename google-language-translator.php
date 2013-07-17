@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 2.0
+Version: 2.1
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
@@ -12,11 +12,6 @@ function toggle_dropdown_script($hook_suffix) {
   global $my_settings_page;
   if ($my_settings_page == $hook_suffix) {
     wp_enqueue_script( 'my-script', plugins_url('/admin.js',__FILE__), array('jquery'));
-	
-	//if (get_option('googlelanguagetranslator_language_option')=='all') {
-	//wp_register_style( 'settings.css', plugins_url('/settings.css', __FILE__), array(), '1.0', 'all' );
-	//wp_enqueue_style( 'settings.css' );
-	//}
   }
 }
 
@@ -226,6 +221,7 @@ function googlelanguagetranslator_menu(){
 				  <option value="fr" <?php if(get_option('googlelanguagetranslator_language')=='fr'){echo "selected";}?>>French</option>
 				  <option value="it" <?php if(get_option('googlelanguagetranslator_language')=='it'){echo "selected";}?>>Italian</option>
 				  <option value="da" <?php if(get_option('googlelanguagetranslator_language')=='da'){echo "selected";}?>>Danish</option>
+				  <option value="nl" <?php if(get_option('googlelanguagetranslator_language')=='nl'){echo "selected";}?>>Dutch</option>
 				  <option value="ja" <?php if(get_option('googlelanguagetranslator_language')=='ja'){echo "selected";}?>>Japanese</option>
 				  <option value="zh-CN" <?php if(get_option('googlelanguagetranslator_language')=='zh-CN'){echo "selected";}?>>Chinese</option>
 				  <option value="ru" <?php if(get_option('googlelanguagetranslator_language')=='ru') {echo "selected";}?>>Russian</option>
@@ -519,8 +515,9 @@ function googlelanguagetranslator_vertical(){
                        
          </div>
 <script type="text/javascript">
+     
          function GoogleLanguageTranslatorInit() { 
-         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.'autoDisplay: false }, \'google_language_translator\'); }
+         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.' }, \'google_language_translator\');}
               </script><script type="text/javascript" src="http://translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>
             <div id="google_language_translator"></div>';
 	  // $str.='<div id="google_translate_element"></div><script>
@@ -598,6 +595,7 @@ body {top:0px !important;}
 function googlelanguagetranslator_showbranding_yes() {
   if(get_option('googlelanguagetranslator_active')==1) { ?>
 <style type="text/css">
+  #google_language_translator { width:130px !important; }
 .goog-te-gadget .goog-te-combo {margin: 2px 0px !important;}
 .goog-tooltip {display: none !important;}
 .goog-tooltip:hover {display: none !important;}
@@ -628,12 +626,14 @@ function googlelanguagetranslator_translatebox() {
 function googlelanguagetranslator_showbranding_no() {
   if(get_option('googlelanguagetranslator_active')==1) { ?>
 <style type="text/css">
-#google_language_translator a {display: none !important;}
+#google_language_translator a {display: none !important; }
 .goog-te-gadget {color:transparent !important;}
+.goog-te-gadget { font-size:0px !important; }
 .goog-te-gadget .goog-te-combo {margin: 2px 0px !important;}
 .goog-tooltip {display: none !important;}
 .goog-tooltip:hover {display: none !important;}
 .goog-text-highlight {background-color: transparent !important; border: none !important; box-shadow: none !important;}
+
 </style>
 <?php
   }
