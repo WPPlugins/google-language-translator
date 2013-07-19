@@ -5,7 +5,7 @@ Plugin link: http://www.studio88design.com/plugins/google-language-translator
 Tags: language translator, google translator, language translate, google, google language translator, translation, translate, multi language
 Requires at least: 2.9
 Tested up to: 3.52
-stable tag: 2.1
+stable tag: 2.2
 
 Welcome to Google Language Tranlator! This plugin allows you to insert the Google Language Translator tool anywhere on your website using shortcode.
 
@@ -65,6 +65,14 @@ Settings include: inline or vertical layout, show/hide specific languages, hide/
 - Added language "Dutch" to the Original Language drop-down option on the settings page.
 
 - Added a new CSS class that more accurately hides the "Powered by" text when hiding Google's branding. In previous version, the "Powered by" text was actually disguised by setting it's color to "transparent", but now we have set it's font-size to 0px instead.
+
+2.2
+
+- Added language "Portuguese" and "German" to the Original Language drop-down option on the settings page.
+
+- Changed flag image for the English language (changed United States flag to the United Kingdom flag).
+
+- Added link in the settings panel that points to Google's Attribution Policy.
 
 == Screenshots ==
 

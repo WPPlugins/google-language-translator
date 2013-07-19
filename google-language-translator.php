@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 2.1
+Version: 2.2
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
@@ -157,7 +157,7 @@ function googlelanguagetranslator_menu_options(){
 	     $get_language_choices['fa'] = $_POST['fa'];
 	     $get_language_choices['pl'] = $_POST['pl'];
 	     $get_language_choices['pt'] = $_POST['pt'];
-	     $get_language_choices['ro'] = $_POST['roo'];
+	     $get_language_choices['ro'] = $_POST['ro'];
 	     $get_language_choices['ru'] = $_POST['ru'];
 	     $get_language_choices['sr'] = $_POST['sr'];
 	     $get_language_choices['sk'] = $_POST['sk'];
@@ -222,6 +222,8 @@ function googlelanguagetranslator_menu(){
 				  <option value="it" <?php if(get_option('googlelanguagetranslator_language')=='it'){echo "selected";}?>>Italian</option>
 				  <option value="da" <?php if(get_option('googlelanguagetranslator_language')=='da'){echo "selected";}?>>Danish</option>
 				  <option value="nl" <?php if(get_option('googlelanguagetranslator_language')=='nl'){echo "selected";}?>>Dutch</option>
+				  <option value="de" <?php if(get_option('googlelanguagetranslator_language')=="de"){echo "selected";}?>>German</option>
+				  <option value="pt" <?php if(get_option('googlelanguagetranslator_language')=="pt"){echo "selected";}?>>Portuguese</option>
 				  <option value="ja" <?php if(get_option('googlelanguagetranslator_language')=='ja'){echo "selected";}?>>Japanese</option>
 				  <option value="zh-CN" <?php if(get_option('googlelanguagetranslator_language')=='zh-CN'){echo "selected";}?>>Chinese</option>
 				  <option value="ru" <?php if(get_option('googlelanguagetranslator_language')=='ru') {echo "selected";}?>>Russian</option>
@@ -301,7 +303,7 @@ function googlelanguagetranslator_menu(){
                     <div><input type="checkbox" name="no" value="1"<?php checked( isset ( $get_language_choices['no'] ) ); ?> /> Norwegian</div>                  
                     <div><input type="checkbox" name="fa" value="1"<?php checked( isset ( $get_language_choices['fa'] ) ); ?> /> Persian</div>          
                     <div><input type="checkbox" name="pl" value="1"<?php checked( isset ( $get_language_choices['pl'] ) ); ?> /> Polish</div>               
-                    <div><input type="checkbox" name="pt" value="1"<?php checked( isset ( $get_language_choices['pt'] ) ); ?> /> Portuguese</div>                 
+                    <div><input type="checkbox" name="pt" value="1"<?php checked( isset ( $get_language_choices['pt'] ) ); ?> /> Portuguese</div> 
                     <div><input type="checkbox" name="ro" value="1"<?php checked( isset ( $get_language_choices['ro'] ) ); ?> /> Romanian</div>                   
                     <div><input type="checkbox" name="ru" value="1"<?php checked( isset ( $get_language_choices['ru'] ) ); ?> /> Russian</div>  
 				</div>
@@ -388,12 +390,15 @@ function googlelanguagetranslator_menu(){
               </tr>
 
               <tr>
-                <td>Show Google Branding?</td>
+				<td>Show Google Branding?<br/>
+				  <span>(<a href="https://developers.google.com/translate/v2/attribution" target="_blank">Learn more</a> about Google's Attribution Requirments.)</span>
+                </td>
                 <td>
                 <select name="googlelanguagetranslator_showbranding" id="googlelanguagetranslator_showbranding" style="width:170px;">
                 <option value="Yes" <?php if(get_option('googlelanguagetranslator_showbranding')=='Yes'){echo "selected";}?>>Yes</option>
                 <option value="No" <?php if(get_option('googlelanguagetranslator_showbranding')=='No'){echo "selected";}?>>No</option>
-                </select>                </td>
+                </select>         
+				  </td>
               </tr>
               
               <tr>
@@ -499,25 +504,25 @@ function googlelanguagetranslator_vertical(){
     $language_choices = googlelanguagetranslator_included_languages();
 	if(get_option('googlelanguagetranslator_active')==1){
 	  $str.= '<div id="flags">
-         <a href="#" onclick="doGoogleLanguageTranslator(\'en|en\');return false;" title="English" class="flag english"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|en\');return false;" title="English" class="flag english"></a>
             
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|es\');return false;" title="Spanish" class="flag spanish"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|es\');return false;" title="Spanish" class="flag spanish"></a>
             
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|fr\');return false;" title="French" class="flag french"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|fr\');return false;" title="French" class="flag french"></a>
              
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|it\');return false;" title="Italian" class="flag italian"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|it\');return false;" title="Italian" class="flag italian"></a>
             
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|de\');return false;" title="German" class="flag german"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|de\');return false;" title="German" class="flag german"></a>
            
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|da\');return false;" title="Danish" class="flag danish"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|da\');return false;" title="Danish" class="flag danish"></a>
            
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|zh-CN\');return false;" title="Chinese" class="flag chinese"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|zh-CN\');return false;" title="Chinese" class="flag chinese"></a>
                        
          </div>
 <script type="text/javascript">
      
          function GoogleLanguageTranslatorInit() { 
-         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.' }, \'google_language_translator\');}
+         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.'autoDisplay: false }, \'google_language_translator\');}
               </script><script type="text/javascript" src="http://translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>
             <div id="google_language_translator"></div>';
 	  // $str.='<div id="google_translate_element"></div><script>
@@ -535,24 +540,24 @@ function googlelanguagetranslator_horizontal(){
   $language_choices = googlelanguagetranslator_included_languages();
 	if(get_option('googlelanguagetranslator_active')==1){
 	  $str.= '<div id="flags">
-         <a href="#" onclick="doGoogleLanguageTranslator(\'en|en\');return false;" title="English" class="flag english"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|en\');return false;" title="English" class="flag english"></a>
             
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|es\');return false;" title="Spanish" class="flag spanish"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|es\');return false;" title="Spanish" class="flag spanish"></a>
             
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|fr\');return false;" title="French" class="flag french"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|fr\');return false;" title="French" class="flag french"></a>
              
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|it\');return false;" title="Italian" class="flag italian"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|it\');return false;" title="Italian" class="flag italian"></a>
             
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|de\');return false;" title="German" class="flag german"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|de\');return false;" title="German" class="flag german"></a>
            
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|da\');return false;" title="Danish" class="flag danish"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|da\');return false;" title="Danish" class="flag danish"></a>
            
-<a href="#" onclick="doGoogleLanguageTranslator(\'en|zh-CN\');return false;" title="Chinese" class="flag chinese"></a>
+         <a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|zh-CN\');return false;" title="Chinese" class="flag chinese"></a>
                        
          </div>
 <script type="text/javascript">
          function GoogleLanguageTranslatorInit() { 
-         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.' layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL }, \'google_language_translator\'); }
+         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.' layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL,autoDisplay: false }, \'google_language_translator\'); }
               </script><script type="text/javascript" src="http://translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>
             <div id="google_language_translator"></div>';
   //$language_choices = googlelanguagetranslator_included_languages();
@@ -641,6 +646,7 @@ function googlelanguagetranslator_showbranding_no() {
 
 function googlelanguagetranslator_flags_display() { ?>
   <style type="text/css">
+	#flags { width:140px; }
 	#flags a { display:inline-block; width:16px; height:12px; }
   </style>
 	<?php $get_flag_choices = get_option ('flag_display_settings'); 
@@ -658,7 +664,7 @@ function googlelanguagetranslator_flags_display() { ?>
 	   
 	     if ( isset ( $get_flag_choices['flag-en'] ) && (get_option('googlelanguagetranslator_language_option')=='all') ) { ?>
 		  <style type="text/css">
-	        #flags a.english { background:url("<?php echo plugins_url(); ?>/google-language-translator/images/united-states.png") 0px -1px no-repeat; }
+	        #flags a.english { background:url("<?php echo plugins_url(); ?>/google-language-translator/images/united-kingdom.png") 0px -2px no-repeat; }
           </style>
 	     <?php } else { ?>
           <style type="text/css">
