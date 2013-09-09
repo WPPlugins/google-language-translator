@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 2.3
+Version: 2.4
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
@@ -114,7 +114,7 @@ function page_cb() { ?>
 					  </tr>
 					  
 					  <tr class="notranslate">
-				        <td class="choose_flags_intro">Show flag images?<br/>(Display up to 7 flags above the translator)</td>
+				        <td class="choose_flags_intro">Show flag images?<br/>(Display up to 70 flags above the translator)</td>
 						<td class="choose_flags_intro"><?php googlelanguagetranslator_flags_cb(); ?></td>
 					  </tr>
 					  
@@ -916,12 +916,15 @@ function googlelanguagetranslator_vertical(){
     $language_choices = googlelanguagetranslator_included_languages();
 	if(get_option('googlelanguagetranslator_active')==1){
 	  $get_flag_choices = get_option ('flag_display_settings');
-	  
-      $str='<div id="flags">';
-			  
 	  foreach ($get_flag_choices as $key) {
 		//print_r($key);
 	  }
+	  
+	  
+	  
+      $str='<div id="flags">';
+			 
+	  
 		if ($key == '1') {
 		  if ( isset ( $get_flag_choices['flag-af'] ) ) {
 		  $str.='<a href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|af\'); return false;" title="Afrikaans" class="flag af"></a>';
@@ -1220,7 +1223,9 @@ function googlelanguagetranslator_vertical(){
 	  // }
 	  
       $str.='<div class="glt-clear"></div>';
+		  
 	  $str.='</div>';
+		
       $str.='<script type="text/javascript">     
          function GoogleLanguageTranslatorInit() { 
          new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', '.$language_choices.'autoDisplay: false }, \'google_language_translator\');}
@@ -1625,8 +1630,14 @@ function googlelanguagetranslator_showbranding_no() {
 function googlelanguagetranslator_flags_display() { ?>
   <style type="text/css">
 	<?php if(get_option('googlelanguagetranslator_display')=='Vertical') { ?>
+	  <?php if (get_option('googlelanguagetranslator_language_option')=='specific') { ?>
+		#flags {display:none !important; }
+		<?php } ?>
 	  p.hello { font-size:12px; color:darkgray; }
 	  <?php } elseif (get_option('googlelanguagetranslator_display')=='Horizontal') { ?>
+	  <?php if (get_option('googlelanguagetranslator_language_option')=='specific') { ?>
+		#flags {display:none !important; }
+		<?php } ?>
 	  <?php if (get_option('googlelanguagetranslator_flags_alignment')=='flags_right') { ?>
 	    #google_language_translator { text-align:left !important; }
 	    select.goog-te-combo { float:right; }
