@@ -11,6 +11,19 @@ jQuery(document).ready(function(){
 	   jQuery ('.choose_flags').css('display','none');
 	}
 	
+  var display = jQuery('select[name=googlelanguagetranslator_display] option:selected').val();
+  if ( display == 'Horizontal') {
+	//jQuery ('.alignment').css('display','none');
+  }
+  
+  jQuery('select[name=googlelanguagetranslator_display]').change(function() {
+	if( jQuery(this).val() == 'Horizontal') {
+	  //jQuery ('.alignment').fadeOut("slow");
+	} else if ( jQuery(this).val() == 'Vertical') {
+      //jQuery ('.alignment').fadeIn("slow");
+	}
+  });
+  
   jQuery('input[name=googlelanguagetranslator_language_option]').change(function(){
       if( jQuery(this).val() == 'all'){
        jQuery ('.languages').fadeOut("slow");
@@ -43,7 +56,19 @@ jQuery(document).ready(function(){
 	   jQuery ('.choose_flags').fadeIn("slow");
 	}
   });
+  
+  
+  
+  //Prevent the translator preview from translating Dashboard text
+  jQuery('#adminmenu').addClass('notranslate');
+  jQuery('#wp-toolbar').addClass('notranslate');
+  jQuery('#setting-error-settings_updated').addClass('notranslate');
+  jQuery('.update-nag').addClass('notranslate');
+  jQuery('title').addClass('notranslate');
 });
+
+
+
   
 
   
