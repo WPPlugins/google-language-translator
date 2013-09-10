@@ -5,7 +5,7 @@ Plugin link: http://www.studio88design.com/plugins/google-language-translator
 Tags: language translator, google translator, language translate, google, google language translator, translation, translate, multi language
 Requires at least: 2.9
 Tested up to: 3.6
-stable tag: 2.4
+stable tag: 2.5
 
 Welcome to Google Language Tranlator! This plugin allows you to insert the Google Language Translator tool anywhere on your website using shortcode.
 
@@ -89,6 +89,12 @@ Settings include: inline or vertical layout, show/hide specific languages, hide/
 2.4
 
 - Found a couple of small display errors in the settings page after uploading version 2.3. Sorry for any inconvenience!
+
+2.5
+
+- Eliminated an internal Wordpress error being generated from a coding mistake.
+
+- Added a default option for the Translator alingment. Previously, this was causing the plugin to disapppear.
 
 == Screenshots ==
 

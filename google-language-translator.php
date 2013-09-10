@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 2.4
+Version: 2.5
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
@@ -114,7 +114,7 @@ function page_cb() { ?>
 					  </tr>
 					  
 					  <tr class="notranslate">
-				        <td class="choose_flags_intro">Show flag images?<br/>(Display up to 70 flags above the translator)</td>
+				        <td class="choose_flags_intro">Show flag images?<br/>(Display up to 7 flags above the translator)</td>
 						<td class="choose_flags_intro"><?php googlelanguagetranslator_flags_cb(); ?></td>
 					  </tr>
 					  
@@ -150,7 +150,7 @@ function page_cb() { ?>
 					  </tr>
 					  
 					  <tr class="alignment notranslate">
-				        <td class="flagdisplay">Align the translator left or right?<br/>(This option is for vertical layout only)</td>
+				        <td class="flagdisplay">Align the translator left or right?</td>
 						<td class="flagdisplay"><?php googlelanguagetranslator_flags_alignment_cb(); ?></td>
 					  </tr>
 					  
@@ -260,7 +260,7 @@ function initialize_settings() {
   
     function googlelanguagetranslator_active_cb() {
 	   $options = get_option( 'googlelanguagetranslator_active');
-	   $html = '<input type="checkbox" name="googlelanguagetranslator_active" id="googlelanguagetranslator_active" value="1" '.checked(1,$options['googlelanguagetranslator_active'],false).'/> &nbsp; Activate Google Language Translator?';
+	   $html = '<input type="checkbox" name="googlelanguagetranslator_active" id="googlelanguagetranslator_active" value="1" '.checked(1,$options,false).'/> &nbsp; Activate Google Language Translator?';
       echo $html;
 	}
   
@@ -448,11 +448,14 @@ function initialize_settings() {
   
 
     function flag_display_settings_cb() {
-	  $flag_defaults = array (
-		'flag-en' => 1
-		);
-	  	  
-	  $get_flag_choices = get_option ('flag_display_settings');
+	  $defaults = array(
+        'flag-en' => 1
+      );
+      add_option('flag_display_settings', $defaults);
+	  
+	  $get_flag_choices = get_option('flag_display_settings');
+	  
+	  //$get_flag_choices = get_option ('flag_display_settings',array('flag-en' => 1));
 	  
 	  if (!isset ( $get_flag_choices ['flag-af'] ) ) {
 	    $get_flag_choices['flag-af'] = 0;
@@ -527,8 +530,7 @@ function initialize_settings() {
 	   }
 	  
 	   if (!isset ( $get_flag_choices ['flag-en'] ) ) {
-	     $get_flag_choices['flag-en'] = 0;
-		 update_option ('flag_display_settings',$flag_defaults);
+	   $get_flag_choices['flag-en'] = 0; 
 	   }
 	  
 	   if (!isset ( $get_flag_choices ['flag-eo'] ) ) {
@@ -743,13 +745,6 @@ function initialize_settings() {
 	     $get_flag_choices['flag-yi'] = 0;
 	   }
 	  
-	  
-		
-		
-		
-	 
-	  
-	  
 	 ?>
                   <div class="flagdisplay" style="width:25%; float:left">
 					
@@ -876,9 +871,16 @@ function initialize_settings() {
 <?php }
   
   function googlelanguagetranslator_flags_alignment_cb() {
-	  $options = get_option('googlelanguagetranslator_flags_alignment'); ?>
-          <input type="radio" name="googlelanguagetranslator_flags_alignment" id="googlelanguagetranslator_flags_alignment" value="flags_left" <?php if(get_option('googlelanguagetranslator_flags_alignment')=='flags_left'){echo "checked";}?>/> Align Left<br/>
-		  <input type="radio" name="googlelanguagetranslator_flags_alignment" id="googlelanguagetranslator_flags_alignment" value="flags_right" <?php if(get_option('googlelanguagetranslator_flags_alignment')=='flags_right'){echo "checked";}?>/> Align Right
+	
+	  
+	
+	$options = get_option('googlelanguagetranslator_flags_alignment','flags_left');
+	
+	
+	
+	   ?>
+          <input type="radio" name="googlelanguagetranslator_flags_alignment" id="googlelanguagetranslator_flags_alignment" value="flags_left" <?php if($options=='flags_left'){echo "checked";}?>/> Align Left<br/>
+		  <input type="radio" name="googlelanguagetranslator_flags_alignment" id="googlelanguagetranslator_flags_alignment" value="flags_right" <?php if($options=='flags_right'){echo "checked";}?>/> Align Right
 <?php }
 				
   
