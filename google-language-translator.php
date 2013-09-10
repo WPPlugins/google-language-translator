@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 2.5
+Version: 2.6
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
@@ -114,7 +114,7 @@ function page_cb() { ?>
 					  </tr>
 					  
 					  <tr class="notranslate">
-				        <td class="choose_flags_intro">Show flag images?<br/>(Display up to 7 flags above the translator)</td>
+				        <td class="choose_flags_intro">Show flag images?<br/>(Display up to 70 flags above the translator)</td>
 						<td class="choose_flags_intro"><?php googlelanguagetranslator_flags_cb(); ?></td>
 					  </tr>
 					  
@@ -259,12 +259,26 @@ function initialize_settings() {
     register_setting( 'google_language_translator','googlelanguagetranslator_flags_alignment');
   
     function googlelanguagetranslator_active_cb() {
+	   add_option ('googlelanguagetranslator_active',1);
+
+      if ( get_option( 'googlelanguagetranslator_active' ) !== false ) {
+        // The option already exists, so we just update it.
+        update_option( 'googlelanguagetranslator_active', 1);
+	  }
+	   
 	   $options = get_option( 'googlelanguagetranslator_active');
+	  
 	   $html = '<input type="checkbox" name="googlelanguagetranslator_active" id="googlelanguagetranslator_active" value="1" '.checked(1,$options,false).'/> &nbsp; Activate Google Language Translator?';
       echo $html;
 	}
   
     function googlelanguagetranslator_language_cb() {
+	   add_option ('googlelanguagetranslator_language','en');
+
+       if ( get_option( 'googlelanguagetranslator_language' ) == false ) {
+        // The option already exists, so we just update it.
+        update_option( 'googlelanguagetranslator_language','en');
+	  }
        $options = get_option( 'googlelanguagetranslator_language' ); ?>
        	<select name="googlelanguagetranslator_language" id="googlelanguagetranslator_language">
 				  <option value="af" <?php if($options=='af'){echo "selected";}?>>Afrikaans</option>
@@ -344,7 +358,14 @@ function initialize_settings() {
     } 
   
   function googlelanguagetranslator_language_option_cb() {
-	$options = get_option('googlelanguagetranslator_language_option','all'); ?>
+	add_option ('googlelanguagetranslator_language_option','all');
+
+    if ( get_option( 'googlelanguagetranslator_language_option' ) == false ) {
+        // The option already exists, so we just update it.
+        update_option( 'googlelanguagetranslator_flags', 'all' );
+	  }
+	$options = get_option('googlelanguagetranslator_language_option'); ?>
+
     <input type="radio" name="googlelanguagetranslator_language_option" id="googlelanguagetranslator_language_option" value="all" <?php if($options=='all'){echo "checked";}?>/> All Languages<br/>
 	<input type="radio" name="googlelanguagetranslator_language_option" id="googlelanguagetranslator_language_option" value="specific" <?php if($options=='specific'){echo "checked";}?>/> Specific Languages
   <?php }
@@ -352,6 +373,16 @@ function initialize_settings() {
   
   
   function language_display_settings_cb() {
+	$defaults = array (
+	  'en' => 1
+	  );
+	add_option ('language_display_settings',$defaults);
+
+    if ( get_option( 'language_display_settings' ) == false ) {
+        // The option already exists, so we just update it.
+        update_option( 'language_display_settings', $defaults );
+	  }
+	
 	$get_language_choices = get_option ('language_display_settings'); ?>
 	            <div class="languages" style="width:25%; float:left">
 					<div><input type="checkbox" name="language_display_settings[af]" value="1"<?php if ( 1 == $get_language_choices['af'] ) echo 'checked="checked"'; ?> /> Afrikaans</div>
@@ -441,7 +472,16 @@ function initialize_settings() {
 <?php } 
   
   function googlelanguagetranslator_flags_cb() { 
+	
+	  add_option ('googlelanguagetranslator_flags','hide_flags');
+
+      if ( get_option( 'googlelanguagetranslator_flags' ) == false ) {
+        // The option already exists, so we just update it.
+        update_option( 'googlelanguagetranslator_flags', 'hide_flags' );
+	  }
+	  
       $options = get_option('googlelanguagetranslator_flags','hide_flags'); ?>
+
       <input type="radio" name="googlelanguagetranslator_flags" id="googlelanguagetranslator_flags" value="show_flags" <?php if($options=='show_flags'){echo "checked";}?>/> Yes, show flag images<br/>
 	  <input type="radio" name="googlelanguagetranslator_flags" id="googlelanguagetranslator_flags" value="hide_flags" <?php if($options=='hide_flags'){echo "checked";}?>/> No, hide flag images
 <?php }	
@@ -451,11 +491,15 @@ function initialize_settings() {
 	  $defaults = array(
         'flag-en' => 1
       );
-      add_option('flag_display_settings', $defaults);
+	  add_option ('flag_display_settings', $defaults);
+	  
+
+      if ( get_option( 'flag_display_settings' ) == false ) {
+        // The option already exists, so we just update it.
+        update_option( 'flag_display_settings', $defaults );
+	  }
 	  
 	  $get_flag_choices = get_option('flag_display_settings');
-	  
-	  //$get_flag_choices = get_option ('flag_display_settings',array('flag-en' => 1));
 	  
 	  if (!isset ( $get_flag_choices ['flag-af'] ) ) {
 	    $get_flag_choices['flag-af'] = 0;
@@ -838,6 +882,12 @@ function initialize_settings() {
 <?php }
   
   function googlelanguagetranslator_translatebox_cb() {
+	add_option ('googlelanguagetranslator_translatebox','yes');
+
+       if ( get_option( 'googlelanguagetranslator_translatebox' ) == false ) {
+        // The option already exists, so we just update it.
+        update_option( 'googlelanguagetranslator_translatebox', 'yes' );
+	  }
 	  $options = get_option('googlelanguagetranslator_translatebox'); ?>
 
           <select name="googlelanguagetranslator_translatebox" id="googlelanguagetranslator_translatebox" style="width:170px">
@@ -847,6 +897,12 @@ function initialize_settings() {
 <?php }
   
   function googlelanguagetranslator_display_cb() {
+	add_option ('googlelanguagetranslator_display','Vertical');
+
+       if ( get_option( 'googlelanguagetranslator_display' ) == false ) {
+        // The option already exists, so we just update it.
+        update_option( 'googlelanguagetranslator_display', 'Vertical' );
+	  }
       $options = get_option('googlelanguagetranslator_display'); ?>
           <select name="googlelanguagetranslator_display" id="googlelanguagetranslator_display" style="width:170px;">
              <option value="Vertical" <?php if(get_option('googlelanguagetranslator_display')=='Vertical'){echo "selected";}?>>Vertical</option>
@@ -855,6 +911,12 @@ function initialize_settings() {
 <?php }
   
   function googlelanguagetranslator_toolbar_cb() {
+	add_option ('googlelanguagetranslator_toolbar','Yes');
+
+       if ( get_option( 'googlelanguagetranslator_toolbar' ) == false ) {
+        // The option already exists, so we just update it.
+        update_option( 'googlelanguagetranslator_toolbar', 'Yes' );
+	  }
 	  $options = get_option('googlelanguagetranslator_toolbar'); ?>
           <select name="googlelanguagetranslator_toolbar" id="googlelanguagetranslator_toolbar" style="width:170px;">
              <option value="Yes" <?php if(get_option('googlelanguagetranslator_toolbar')=='Yes'){echo "selected";}?>>Yes</option>
@@ -863,6 +925,12 @@ function initialize_settings() {
 <?php }
   
   function googlelanguagetranslator_showbranding_cb() {
+	add_option ('googlelanguagetranslator_showbranding','Yes');
+
+       if ( get_option( 'googlelanguagetranslator_showbranding' ) == false ) {
+        // The option already exists, so we just update it.
+        update_option( 'googlelanguagetranslator_showbranding', 'Yes' );
+	  }
 	  $options = get_option('googlelanguagetranslator_showbranding'); ?>
           <select name="googlelanguagetranslator_showbranding" id="googlelanguagetranslator_showbranding" style="width:170px;">
              <option value="Yes" <?php if(get_option('googlelanguagetranslator_showbranding')=='Yes'){echo "selected";}?>>Yes</option>
@@ -871,7 +939,12 @@ function initialize_settings() {
 <?php }
   
   function googlelanguagetranslator_flags_alignment_cb() {
-	
+	add_option ('googlelanguagetranslator_flags_alignment','flags_left');
+
+       if ( get_option( 'googlelanguagetranslator_flags_alignment' ) == false ) {
+        // The option already exists, so we just update it.
+        update_option( 'googlelanguagetranslator_flags_alignment', 'flags_left' );
+	  }
 	  
 	
 	$options = get_option('googlelanguagetranslator_flags_alignment','flags_left');
