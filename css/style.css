@@ -49,8 +49,6 @@ p.hello {
 .flag{
 	font-size:16px;
 	padding:1px 0;
-	background-repeat:no-repeat;
-	background-image:url(/modules/mod_gtranslate/tmpl/lang/16.png);
 }
 
 .flag img,.alt_flag img{
@@ -206,6 +204,6 @@ span.vertical-translator {
 /* Force overflow content to show so that the drop-down will show */
 
 .widget { overflow:visible !important; }
+  
 
-/*#sidebar { overflow:visible !important; }*/
-
+#features { list-style:square; margin-left:30px; }

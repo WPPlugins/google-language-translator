@@ -2,9 +2,9 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 2.7
+Version: 2.8
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
-Author: rm2773
+Author: Rob Myrick
 Author URI: http://www.studio88design.com/
 */
 
@@ -25,6 +25,8 @@ function glt_activate() {
     add_option('googlelanguagetranslator_analytics',1);
     add_option('googlelanguagetranslator_analytics_id','');  
     add_option('googlelanguagetranslator_css','');
+    add_option('googlelanguagetranslator_manage_translations',0);
+    add_option('googlelanguagetranslator_multilanguage',0);
 } 
 
 include( plugin_dir_path( __FILE__ ) . 'widget.php');
@@ -111,12 +113,17 @@ add_action('admin_head','load_css_overrides');
 	add_action ('wp_head','googlelanguagetranslator_flags_display');
 	add_action ('admin_head','googlelanguagetranslator_flags_display');
 	}
+
+    if (get_option('googlelanguagetranslator_manage_translations') == 0) {
+	add_action ('wp_head','googlelanguagetranslator_manage_translations_no');
+	add_action ('admin_head','googlelanguagetranslator_manage_translations_no');
+	}
 add_shortcode( 'google-translator', 'google_translator_shortcode');
 
 add_filter('widget_text', 'do_shortcode');
 
 function page_layout_cb() { ?>
-        <div class="wrap" style="width:89%">
+        <div class="wrap">
 	      <div id="icon-options-general" class="icon32"></div>
 	        <h2><span class="notranslate">Google Language Translator</span></h2>
 		      <form action="<?php echo admin_url('options.php'); ?>" method="post">
@@ -127,7 +134,7 @@ function page_layout_cb() { ?>
 			      <?php settings_fields('google_language_translator'); ?>
                     <table style="border-collapse:separate" width="100%" border="0" cellspacing="8" cellpadding="0" class="form-table">
                       <tr>
-				        <td class="notranslate">Plugin Status:</td>
+						<td style="width:60%" class="notranslate">Plugin Status:</td>
 				        <td class="notranslate"><?php googlelanguagetranslator_active_cb(); ?></td>
                       </tr>
 					  
@@ -146,7 +153,7 @@ function page_layout_cb() { ?>
 					  </tr>
 					  
 					  <tr class="notranslate">
-				        <td class="choose_flags_intro">Show flag images?<br/>(Display up to 70 flags above the translator)</td>
+				        <td class="choose_flags_intro">Show flag images?<br/>(Display up to 72 flags above the translator)</td>
 						<td class="choose_flags_intro"><?php googlelanguagetranslator_flags_cb(); ?></td>
 					  </tr>
 					  
@@ -186,6 +193,16 @@ function page_layout_cb() { ?>
 						<td class="flagdisplay"><?php googlelanguagetranslator_flags_alignment_cb(); ?></td>
 					  </tr>
 					  
+					  <tr class="manage_translations notranslate">
+						<td>Turn on translation management?<br/>(Managed directly through your Google account.  Requires <a href="http://translate.google.com/manager/website/settings" target="_blank">Google Translate</a> meta tag installed in header.)</td>
+						<td><?php googlelanguagetranslator_manage_translations_cb(); ?></td>
+					  </tr>
+
+                      <tr class="multilanguage notranslate">
+						<td>Multilanguage Page Option?: (<em>not recommended)</em><br/>(If checked, a "forced" translation of your webpage will be served when returned to the default language, instead of delivering original content.)</td>
+						<td><?php googlelanguagetranslator_multilanguage_cb(); ?></td>
+					  </tr>
+					  
 					  <tr class="notranslate">
 						<td>Google Analytics:</td>
 						<td><?php googlelanguagetranslator_analytics_cb(); ?></td>
@@ -200,8 +217,10 @@ function page_layout_cb() { ?>
 						<td>Copy/Paste this shortcode if adding to pages/posts:</td>
                         <td>[google-translator]</td>
                       </tr>
+				  </table>
 					  
-					  <tr class="notranslate">
+				  <table style="border-collapse:separate" width="100%" border="0" cellspacing="8" cellpadding="0" class="form-table">
+                      <tr class="notranslate">
 						<td>Copy/Paste this code if adding to header/footer:</td>
 						<td>&lt?php echo do_shortcode('[google-translator]'); ?&gt</td>
 					  </tr>
@@ -210,12 +229,12 @@ function page_layout_cb() { ?>
 						<td><?php submit_button(); ?></td>
 						<td></td>
 					  </tr>
-			        </table>	  
+			      </table>	  
             
 		  </div> <!-- .postbox -->
 		  </div> <!-- .metbox-holder -->
 		  
-		  <div class="metabox-holder" style="float:right; clear:right; width:33%; min-width:350px; ">
+		  <div class="metabox-holder" style="float:right; clear:right; width:33%">
 		    <div class="postbox">
 		      <h3 class="notranslate">Preview</h3>
 	            <table style="width:100%">
@@ -237,6 +256,23 @@ function page_layout_cb() { ?>
           </div>
 	   </div>
 	</form>
+		  
+		<div class="metabox-holder notranslate" style="float: right; width: 33%;">
+          <div class="postbox">
+            <h3>GLT Premium is Here! $12</h3>
+			<div class="inside"><a href="http://www.wp-studio.net/" target="_blank"><img style="background:#444; border-radius:3px; -webkit-border-radius:3px; -moz-border-radius:3px" src="<?php echo plugins_url('google-language-translator/images/logo.png'); ?>"></a><br />
+              <ul id="features">
+				<li>Get more design and functionality options</li>
+				<li>Loads directly with page content, not afterward</li>
+	            <li>jQuery-powered "Elegant" theme to engage your visitors</li>
+	            <li>Manage your website's translations</li>
+	            <li>Show or hide any features you want</li>
+	            <li>Full access to our support forum</li>
+	            <li>Full access to future updates, for life of the plugin</li>
+	          </ul>
+             </div>
+          </div>
+	   </div>	  
 		  
 	    <div class="metabox-holder notranslate" style="float: right; width: 33%;">
           <div class="postbox">
@@ -298,7 +334,8 @@ function initialize_settings() {
     add_settings_field( 'googlelanguagetranslator_analytics','Activate Google Analytics tracking?','googlelanguagetranslator_analytics_cb','google_language_translator','glt_settings');
     add_settings_field( 'googlelanguagetranslator_analytics_id','Enter your Google Analytics ID','googlelanguagetranslator_analytics_id_cb','google_language_translator','glt_settings');
     add_settings_field( 'googlelanguagetranslator_css','Custom CSS Overrides','googlelanguagetranslator_css_cb','google_language_translator','glt_settings');
-    
+    add_settings_field( 'googlelanguagetranslator_manage_translations','Turn on translation management?','googlelanguagetranslator_manage_translations_cb','google_language_translator','glt_settings');
+    add_settings_field( 'googlelanguagetranslator_multilanguage','Multilanguage webpages?','googlelanguagetranslator_multilanguage_cb','google_language_translator','glt_settings');
     
   
   
@@ -319,6 +356,8 @@ function initialize_settings() {
     register_setting( 'google_language_translator','googlelanguagetranslator_analytics');
     register_setting( 'google_language_translator','googlelanguagetranslator_analytics_id');
     register_setting( 'google_language_translator','googlelanguagetranslator_css');
+    register_setting( 'google_language_translator','googlelanguagetranslator_manage_translations');
+    register_setting( 'google_language_translator','googlelanguagetranslator_multilanguage');
   
     function googlelanguagetranslator_active_cb() {
 	  
@@ -535,7 +574,7 @@ function initialize_settings() {
 	   }
 	  
 	   if (!isset ( $get_language_choices ['en'] ) ) {
-	   $get_language_choices['en'] = 0; 
+	   $get_language_choices['en'] = 1; 
 	   }
 	  
 	   if (!isset ( $get_language_choices ['eo'] ) ) {
@@ -944,7 +983,7 @@ function initialize_settings() {
 	   }
 	  
 	   if (!isset ( $get_flag_choices ['flag-en'] ) ) {
-	   $get_flag_choices['flag-en'] = 0; 
+	   $get_flag_choices['flag-en'] = 1; 
 	   }
 	  
 	   if (!isset ( $get_flag_choices ['flag-eo'] ) ) {
@@ -1334,13 +1373,13 @@ function initialize_settings() {
       if ( get_option( $option_name ) === false ) {
 
       // The option does not exist, so we update it.
-      update_option( $option_name, $new_value );
+      update_option( $option_name, 'flags_left' );
 	  } 
 	  
 	  $options = get_option (''.$option_name.''); ?>
 
-      <input type="radio" name="googlelanguagetranslator_flags_alignment" id="googlelanguagetranslator_flags_alignment" value="flags_left" <?php if($options=='flags_left'){echo "checked";}?>/> Align Left<br/>
-      <input type="radio" name="googlelanguagetranslator_flags_alignment" id="googlelanguagetranslator_flags_alignment" value="flags_right" <?php if($options=='flags_right'){echo "checked";}?>/> Align Right
+      <input type="radio" name="googlelanguagetranslator_flags_alignment" id="flags_left" value="flags_left" <?php if($options=='flags_left'){echo "checked";}?>/> Align Left<br/>
+      <input type="radio" name="googlelanguagetranslator_flags_alignment" id="flags_right" value="flags_right" <?php if($options=='flags_right'){echo "checked";}?>/> Align Right
   <?php }
           
   
@@ -1394,6 +1433,39 @@ function initialize_settings() {
 	  $html = '<textarea style="width:100%; height:200px" name="googlelanguagetranslator_css" id="googlelanguagetranslator_css">'.$options.'</textarea>';
     echo $html;
  }
+  
+    function googlelanguagetranslator_manage_translations_cb() { 
+     $option_name = 'googlelanguagetranslator_manage_translations' ;
+     $new_value = 0;
+
+      if ( get_option( $option_name ) === false ) {
+
+      // The option does not exist, so we update it.
+      update_option( $option_name, $new_value );
+	  } 
+	  
+	  $options = get_option (''.$option_name.'');
+
+    $html = '<input type="checkbox" name="googlelanguagetranslator_manage_translations" id="googlelanguagetranslator_manage_translations" value="1" '.checked(1,$options,false).'/> &nbsp; Turn on translation management?';
+    echo $html;
+  }
+  
+   function googlelanguagetranslator_multilanguage_cb() {
+	
+	$option_name = 'googlelanguagetranslator_multilanguage' ;
+    $new_value = 0;
+
+      if ( get_option( $option_name ) === false ) {
+
+      // The option does not exist, so we update it.
+      update_option( $option_name, $new_value );
+	  } 
+	  
+	  $options = get_option (''.$option_name.''); 
+
+      $html = '<input type="checkbox" name="googlelanguagetranslator_multilanguage" id="googlelanguagetranslator_multilanguage" value="1" '.checked(1,$options,false).'/> &nbsp; Turn on multilanguage mode?';
+      echo $html; 
+  }
 				
   
   
@@ -1742,13 +1814,26 @@ function googlelanguagetranslator_vertical(){
 
 	    $str.='</div>';
 		  
-		
-      $str.='<script type="text/javascript">     
+		$is_multilanguage = get_option('googlelanguagetranslator_multilanguage');
+
+        if ($is_multilanguage == 1) {
+          $multilanguagePage = 'multilanguagePage:true,';
+		  
+		  $str.='<script type="text/javascript">     
          function GoogleLanguageTranslatorInit() { 
-         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', multilanguagePage: true, '.$language_choices.'autoDisplay: false, '.analytics().' }, \'google_language_translator\');}
+         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\','.$multilanguagePage . $language_choices.'autoDisplay: false, '.analytics().' }, \'google_language_translator\');}
               </script><script type="text/javascript" src="http://translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>
 <div id="google_language_translator"></div>';
 		return $str;
+		} elseif ($is_multilanguage == 0) {		  
+		
+        $str.='<script type="text/javascript">     
+         function GoogleLanguageTranslatorInit() { 
+         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\','.$language_choices.'autoDisplay: false, '.analytics().' }, \'google_language_translator\');}
+              </script><script type="text/javascript" src="http://translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>
+<div id="google_language_translator"></div>';
+		return $str;
+		}
 		  
 	}
   }
@@ -2062,30 +2147,37 @@ function googlelanguagetranslator_horizontal(){
 		  $str.='<a id="Yiddish" href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|yi\'); return false;" title="Yiddish (Jewish)" class="notranslate flag yi"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/yiddish.png" height="18" width="18" alt="Yiddish"/></a>';
 	    }
 	    $str.='</div>';
+		
+		$is_multilanguage = get_option('googlelanguagetranslator_multilanguage');
+
+        if ($is_multilanguage == 1) {
+          $multilanguagePage = 'multilanguagePage:true,';
 		  
-		  
-		  
-      $str.='<script type="text/javascript">
+		  $str.='<script type="text/javascript">     
          function GoogleLanguageTranslatorInit() { 
-new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', multilanguagePage: true, '.$language_choices.' layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL,autoDisplay: false }, \'google_language_translator\'); }
+         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\', layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL,'.$multilanguagePage . $language_choices.'autoDisplay: false, '.analytics().' }, \'google_language_translator\');}
               </script><script type="text/javascript" src="http://translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>
 <div id="google_language_translator"></div>';
 		return $str;
+		} elseif ($is_multilanguage == 0) {		  
 		
-	}
+        $str.='<script type="text/javascript">     
+         function GoogleLanguageTranslatorInit() { 
+         new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\',layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL,'.$language_choices.'autoDisplay: false, '.analytics().' }, \'google_language_translator\');}
+              </script><script type="text/javascript" src="http://translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>
+<div id="google_language_translator"></div>';
+		return $str;
+		}
+		
+	  }
 	}
 }
-
-
 
 function googlelanguagetranslator_toolbar_yes(){
   if(get_option('googlelanguagetranslator_active')==1) { ?>
 	<style type="text/css">
     #google_language_translator {color: transparent;}
     .goog-te-gadget .goog-te-combo {margin: 2px 0px !important;}
-	.goog-tooltip {display: none !important;}
-    .goog-tooltip:hover {display: none !important;}
-    .goog-text-highlight {background-color: transparent !important; border: none !important;box-shadow: none !important;}
     </style>
 <?php
   }
@@ -2107,9 +2199,6 @@ function googlelanguagetranslator_showbranding_yes() {
 <style type="text/css">
   #google_language_translator { width:auto !important; }
 .goog-te-gadget .goog-te-combo {margin: 4px 0px !important;}
-.goog-tooltip {display: none !important;}
-.goog-tooltip:hover {display: none !important;}
-.goog-text-highlight {background-color: transparent !important; border: none !important; box-shadow: none !important;}
 </style>
 <?php
   }
@@ -2149,6 +2238,17 @@ a.goog-logo-link { display:none; }
 .goog-branding { display:none; }
 </style>
 <?php
+  }
+}
+
+function googlelanguagetranslator_manage_translations_no() {
+  if(get_option('googlelanguagetranslator_active')==1) { ?>
+<style type="text/css">
+  .goog-tooltip {display: none !important;}
+  .goog-tooltip:hover {display: none !important;}
+  .goog-text-highlight {background-color: transparent !important; border: none !important; box-shadow: none !important;}
+</style>
+<?php 
   }
 }
 
