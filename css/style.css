@@ -59,8 +59,6 @@ p.hello {
   color:darkgray; 
 }
 
-/* Elegant Theme Translator Styles */
-
 .flag{
 	font-size:16px;
 	padding:1px 0;
@@ -121,10 +119,4 @@ span.vertical-translator {
     margin-top: 2px;
     right: -50px;
     z-index: 9999;
-}
-
-/* Hide the edit translation box */
-
-#goog-gt-tt { 
-    display:none !important;
 }
