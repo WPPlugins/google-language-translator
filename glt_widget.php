@@ -13,8 +13,13 @@ array( 'description' => __( 'Go to Settings > Google Language Translator to conf
 }
 
 public function widget( $args, $instance ) {
+
+$title = null;
+
 extract( $args );
-$title = apply_filters( 'widget_title', $instance['title'] );
+
+if (! empty( $instance['title'] ) ) { $title = apply_filters('widget_title', $instance['title'] ); }
+
 
 echo $before_widget;
 echo google_translator_shortcode();
