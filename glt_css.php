@@ -1,7 +1,9 @@
 <style type="text/css">
 <?php   
-$options = get_option ('googlelanguagetranslator_flag_size'); 
-$glt_css = get_option("googlelanguagetranslator_css");
+
+    $glt_css = get_option("googlelanguagetranslator_css");
+        echo $glt_css;
+
 if (get_option('googlelanguagetranslator_flags') == 'show_flags') {
 	
 	if(get_option('googlelanguagetranslator_display')=='Vertical') { 

@@ -5,7 +5,7 @@ Plugin link: http://www.studio88design.com/plugins/google-language-translator
 Tags: language translator, google translator, language translate, google, google language translator, translation, translate, multi language
 Requires at least: 2.9
 Tested up to: 3.8.1
-stable tag: 3.0.3
+stable tag: 3.0.4
 
 Welcome to Google Language Translator! This plugin allows you to insert the Google Language Translator tool anywhere on your website using shortcode.
 
@@ -144,10 +144,16 @@ Settings include: inline or vertical layout, show/hide specific languages, hide/
 
 3.0.3
 
-- Re-factored/Re-arranged some of the code in googlelanguagetranslator.php by placing them into separate files.
+- Re-factored/re-arranged some of the code in googlelanguagetranslator.php by placing them into separate files.
 - Fixed a minor coding issue in glt_widget.php - this was generating an error in Wordpress when debugging.
 - Moved all CSS code into a single file.  The result is nice, clean inline CSS code that is now called only once.
 - Fixed some additional CSS display issues.
+
+3.0.4
+
+- Re-factored/re-arranged more code in google languagetransltor.php by placing them into separate files.
+- Fixed the issue of Custom CSS box not displaying it's styles to the website. This was only missed in this last update, due to re-arrangement of the files. Sorry for any inconvenience.
+- Removed style2.php file, which is unnecessary and was being used in testing.
 
 == Screenshots ==
 
