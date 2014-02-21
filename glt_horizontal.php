@@ -299,6 +299,7 @@ function googlelanguagetranslator_horizontal(){
 		  $str.='<a id="Yiddish" href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|yi\'); return false;" title="Yiddish (Jewish)" class="notranslate flag yi"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/yiddish.png" height="24" width="24" alt="Yiddish"/></a>';
         }
       $str.='</div>';
+	  }
 	  
 	  foreach ($get_flag_choices as $key) {
 		//print_r($key);
@@ -618,7 +619,6 @@ function googlelanguagetranslator_horizontal(){
 		return $str;
 		}
 	  }	
-	}
   }
 }
 ?>
