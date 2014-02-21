@@ -43,6 +43,13 @@
 					  </tr>
 					  
 					  <tr class="notranslate">
+						<td>Show floating translation widget? <strong style="color:red">(New!)</strong><br/>
+						  <span>(Displays in the bottom right corner of your website)</span>
+						</td>
+						<td><?php googlelanguagetranslator_floating_widget_cb(); ?></td>
+					  </tr>
+					  
+					  <tr class="notranslate">
 				        <td>Show translate box?</td>
 						<td><?php googlelanguagetranslator_translatebox_cb(); ?></td>
 					  </tr>

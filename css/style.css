@@ -120,3 +120,15 @@ span.vertical-translator {
     right: -50px;
     z-index: 9999;
 }
+
+.tool-items .flag img {
+    margin-top:1px !important;
+}
+
+.tool-items .flag {
+    padding:0px !important;
+}
+
+.tool-container { 
+    line-height:1;
+}

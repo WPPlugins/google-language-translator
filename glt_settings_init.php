@@ -35,6 +35,7 @@ function initialize_settings() {
     add_settings_field( 'googlelanguagetranslator_css','Custom CSS Overrides','googlelanguagetranslator_css_cb','google_language_translator','glt_settings');
     add_settings_field( 'googlelanguagetranslator_manage_translations','Turn on translation management?','googlelanguagetranslator_manage_translations_cb','google_language_translator','glt_settings');
     add_settings_field( 'googlelanguagetranslator_multilanguage','Multilanguage webpages?','googlelanguagetranslator_multilanguage_cb','google_language_translator','glt_settings');
+    add_settings_field( 'googlelanguagetranslator_floating_widget','Show floating translation widget?','googlelanguagetranslator_floating_widget_cb','google_language_translator','glt_settings');
     
   
   
@@ -57,6 +58,7 @@ function initialize_settings() {
     register_setting( 'google_language_translator','googlelanguagetranslator_css');
     register_setting( 'google_language_translator','googlelanguagetranslator_manage_translations');
     register_setting( 'google_language_translator','googlelanguagetranslator_multilanguage');
+    register_setting( 'google_language_translator','googlelanguagetranslator_floating_widget');
   
     function googlelanguagetranslator_active_cb() {
 	  
@@ -984,6 +986,25 @@ function initialize_settings() {
 			<div style="clear:both"></div>
 <?php }
   
+  function googlelanguagetranslator_floating_widget_cb() {
+	
+	$option_name = 'googlelanguagetranslator_floating_widget' ;
+      $new_value = 'yes';
+
+      if ( get_option( $option_name ) === false ) {
+
+      // The option does not exist, so we update it.
+      update_option( $option_name, $new_value );
+	  } 
+	  
+	  $options = get_option (''.$option_name.''); ?>
+
+          <select name="googlelanguagetranslator_floating_widget" id="googlelanguagetranslator_floating_widget" style="width:170px">
+		      <option value="yes" <?php if($options=='yes'){echo "selected";}?>>Yes, show widget</option>
+			  <option value="no" <?php if($options=='no'){echo "selected";}?>>No, hide widget</option>
+		  </select>
+<?php }
+  
   function googlelanguagetranslator_translatebox_cb() {
 	
 	$option_name = 'googlelanguagetranslator_translatebox' ;
@@ -997,7 +1018,7 @@ function initialize_settings() {
 	  
 	  $options = get_option (''.$option_name.''); ?>
 
-          <select name="googlelanguagetranslator_translatebox" id="googlelanguagetranslator_translatebox" style="width:170px">
+          <select name="googlelanguagetranslator_translatebox" id="googlelanguagetranslator_translatebox" style="width:190px">
 		      <option value="yes" <?php if($options=='yes'){echo "selected";}?>>Yes, show language box</option>
 			  <option value="no" <?php if($options=='no'){echo "selected";}?>>No, hide language box</option>
 		  </select>
@@ -1019,7 +1040,6 @@ function initialize_settings() {
           <select name="googlelanguagetranslator_display" id="googlelanguagetranslator_display" style="width:170px;">
              <option value="Vertical" <?php if(get_option('googlelanguagetranslator_display')=='Vertical'){echo "selected";}?>>Vertical</option>
              <option value="Horizontal" <?php if(get_option('googlelanguagetranslator_display')=='Horizontal'){echo "selected";}?>>Horizontal</option>
-			 
           </select>  
 <?php }
   
