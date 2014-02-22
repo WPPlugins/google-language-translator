@@ -8,11 +8,9 @@
           wp_enqueue_script( 'my-toolbar-script', plugins_url('/toolbar.js',__FILE__), array('jquery'));
 		  wp_enqueue_script( 'my-load-toolbar-script', plugins_url('/load-toolbar.js',__FILE__), array('jquery'));
 		  wp_register_style( 'toolbar.css', plugins_url('css/toolbar.css', __FILE__) );
-		  wp_register_style( 'bootstrap-icons.css', plugins_url('css/bootstrap-icons.css', __FILE__) );
 	      wp_register_style( 'style.css', plugins_url('css/style.css', __FILE__) );
           wp_enqueue_style( 'style.css' );	
 		  wp_enqueue_style( 'toolbar.css' );
-		  wp_enqueue_style( 'bootstrap-icons.css' );
         }
       }
 
@@ -21,11 +19,9 @@
           wp_enqueue_script( 'my-toolbar-script', plugins_url('/toolbar.js',__FILE__), array('jquery'));
 	      wp_enqueue_script( 'my-load-toolbar-script', plugins_url('/load-toolbar.js',__FILE__), array('jquery'));
 	      wp_register_style( 'toolbar.css', plugins_url('css/toolbar.css', __FILE__) );
-		  wp_register_style( 'bootstrap-icons.css', plugins_url('css/bootstrap-icons.css', __FILE__) );
           wp_register_style( 'style.css', plugins_url('css/style.css', __FILE__) );
           wp_enqueue_style( 'style.css' );	
 	      wp_enqueue_style( 'toolbar.css' );
-		  wp_enqueue_style( 'bootstrap-icons.css' );
     }
     
     if (!is_admin()) {
