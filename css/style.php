@@ -66,9 +66,6 @@ if (get_option('googlelanguagetranslator_showbranding')=='Yes') {
       echo '#google_language_translator a {display: none !important; }';
       echo '.goog-te-gadget {color:transparent !important;}';  
       echo '.goog-te-gadget { font-size:0px !important; }';
-      echo '.goog-tooltip {display: none !important;}';
-      echo '.goog-tooltip:hover {display: none !important;}';
-      echo '.goog-text-highlight {background-color: transparent !important; border: none !important; box-shadow: none !important;}';
       echo '.goog-branding { display:none; }';
     }
 }
