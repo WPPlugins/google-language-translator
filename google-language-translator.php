@@ -2,17 +2,11 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 3.0.8
+Version: 3.0.9
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
 */
-
-if (!function_exists('add_action')) {
-    header('Status: 403 Forbidden');
-    header('HTTP/1.1 403 Forbidden');
-    exit();
-}
 
 include( plugin_dir_path( __FILE__ ) . 'widget.php');
 
@@ -20,7 +14,7 @@ class google_language_translator {
   
   public function __construct(){
 
-    register_activation_hook( __FILE__, 'glt_activate' );
+    register_activation_hook( __FILE__, array( $this, 'glt_activate' ) );
 
     add_action('admin_menu',array(&$this, 'page_layout'));
     add_action('admin_init',array(&$this, 'initialize_settings')); 
@@ -28,7 +22,7 @@ class google_language_translator {
     add_action('admin_head',array(&$this, 'load_css'));
     add_shortcode( 'google-translator',array(&$this, 'google_translator_shortcode'));
     add_filter('widget_text','do_shortcode');
-    
+
     if (!is_admin()) {
       add_action('init',array(&$this, 'flags'));
     }
@@ -51,7 +45,7 @@ class google_language_translator {
     add_option('googlelanguagetranslator_css','');
     add_option('googlelanguagetranslator_manage_translations',0);
     add_option('googlelanguagetranslator_multilanguage',0);
-	add_option('googlelanguagetranslator_floating_widget','yes');
+    add_option('googlelanguagetranslator_floating_widget','yes');
   } 
 
   public function load_css() {
@@ -84,7 +78,7 @@ class google_language_translator {
     
    public function page_layout () {
       global $p;
-    
+   
       add_action( 'admin_enqueue_scripts',array(&$this, 'scripts'));
   
       $p = add_options_page('Google Language Translator', 'Google Language Translator', 'manage_options', 'google_language_translator', array(&$this, 'page_layout_cb'));
@@ -146,11 +140,11 @@ class google_language_translator {
           if ( isset ( $get_flag_choices['flag-af'] ) ) {
 			$str.='<a id="Afrikaans" href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|af\'); return false;" title="Afrikaans" class="notranslate flag af"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/southafrica.png" height="24" width="24" alt="Afrikaans"/></a>';
 	      }
-		  
+		
 		  if ( isset ( $get_flag_choices['flag-sq'] ) ) {
 		    $str.='<a id="Albanian" href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|sq\'); return false;" title="Albanian" class="notranslate flag sq"><img class="notranslate flag flag flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/albania.png" height="24" width="24" alt="Albanian"/></a>';
 	      }
-		  
+		
 		  if ( isset ( $get_flag_choices['flag-ar'] ) ) {
 		    $str.='<a id="Arabic" href="#" onclick="doGoogleLanguageTranslator(\''.get_option('googlelanguagetranslator_language').'|ar\'); return false;" title="Arabic" class="notranslate flag ar"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/saudiaarabia.png" height="24" width="24" alt="Arabic"/></a>';
 	      }
@@ -2968,15 +2962,14 @@ class google_language_translator {
                   <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
                   <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
                 </form>
-
                 <br />
                <br />
              </div>
           </div>
 	   </div>	  
 </div> <!-- .wrap -->
-<?php }
- 
-} // class google_language_translator
+<?php 
+  }
+}
+
 $google_language_translator = new google_language_translator();
-?>

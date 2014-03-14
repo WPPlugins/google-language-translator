@@ -6,13 +6,12 @@ class glt_widget extends WP_Widget {
 		parent::__construct(
 			'glt_widget', // Base ID
 			__('Google Language Translator', 'text_domain'), // Name
-			array( 'description' => __( 'Add the Google Language Translator website tool.', 'text_domain' ), ) // Args
+			array( 'description' => __( 'Add the Google Language Translator website tool.', 'text_domain' ), ) 
 		);
 	}
 
 	public function widget( $args, $instance ) {
 		$title = apply_filters( 'widget_title', $instance['title'] );
-
 		echo $args['before_widget'];
 		if ( ! empty( $title ) )
 			echo $args['before_title'] . $title . $args['after_title'];
@@ -46,7 +45,6 @@ class glt_widget extends WP_Widget {
 
 } // class glt_widget
 
-// register Foo_Widget widget
 function register_foo_widget() {
     register_widget( 'glt_widget' );
 }

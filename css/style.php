@@ -1,8 +1,9 @@
-<style type="text/css">
 <?php   
 
-    $glt_css = get_option("googlelanguagetranslator_css");
-        echo $glt_css;
+$glt_css = get_option("googlelanguagetranslator_css");
+
+  echo '<style type="text/css">';
+  echo $glt_css;
 
 if (get_option('googlelanguagetranslator_flags') == 'show_flags') {
 	
@@ -93,6 +94,5 @@ if(get_option('googlelanguagetranslator_toolbar')=='Yes') {
       echo 'body { top:0px !important;}';
     }
 }
-
-?> 
-</style>
+echo '</style>';
+?>
