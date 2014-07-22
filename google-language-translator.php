@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 4.0
+Version: 4.0.1
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
@@ -142,30 +142,38 @@ class google_language_translator {
 		wp_enqueue_script( 'cookie.js', plugins_url('js/cookie.js',__FILE__), array('jquery'));
         wp_enqueue_script( 'my-admin-script', plugins_url('js/admin.js',__FILE__), array('jquery'));
 	    wp_enqueue_script( 'my-flag-script', plugins_url('js/flags.js',__FILE__), array('jquery'));
-        wp_enqueue_script( 'my-toolbar-script', plugins_url('js/toolbar.js',__FILE__), array('jquery'));
-		wp_enqueue_script( 'my-load-toolbar-script', plugins_url('js/load-toolbar.js',__FILE__), array('jquery'));
+		
+		if (get_option ('googlelanguagetranslator_floating_widget') == 'yes') {
+          wp_enqueue_script( 'my-toolbar-script', plugins_url('js/toolbar.js',__FILE__), array('jquery'));
+		  wp_enqueue_script( 'my-load-toolbar-script', plugins_url('js/load-toolbar.js',__FILE__), array('jquery'));
+		  wp_register_style( 'toolbar.css', plugins_url('css/toolbar.css', __FILE__) );
+		  wp_enqueue_style( 'toolbar.css' );
+		}
+		
 		wp_enqueue_script( 'jquery-ui.js', plugins_url('js/jquery-ui.js',__FILE__), array('jquery'));
 		wp_enqueue_script( 'jquery-ui-sortable.js', plugins_url('js/jquery-ui-sortable.js',__FILE__), array('jquery'));
 		wp_enqueue_script( 'jquery-ui-widget.js', plugins_url('js/jquery-ui-widget.js',__FILE__), array('jquery'));
 		wp_enqueue_script( 'jquery-ui-mouse.js', plugins_url('js/jquery-ui-mouse.js',__FILE__), array('jquery'));
 		wp_enqueue_script( 'load_sortable_flags', plugins_url('js/load-sortable-flags.js',__FILE__), array('jquery'));
 		wp_register_style( 'jquery-ui.css', plugins_url('css/jquery-ui.css',__FILE__) );
-        wp_register_style( 'toolbar.css', plugins_url('css/toolbar.css', __FILE__) );
 	    wp_register_style( 'style.css', plugins_url('css/style.css', __FILE__) );
         wp_enqueue_style( 'style.css' );	
-		wp_enqueue_style( 'toolbar.css' );
 		wp_enqueue_style( 'jquery-ui.css' );
       }
    }
 
    public function flags() {
         wp_enqueue_script( 'flags', plugins_url('js/flags.js',__FILE__), array('jquery'));
-        wp_enqueue_script( 'my-toolbar-script', plugins_url('js/toolbar.js',__FILE__), array('jquery'));
-	    wp_enqueue_script( 'my-load-toolbar-script', plugins_url('js/load-toolbar.js',__FILE__), array('jquery'));
-	    wp_register_style( 'toolbar.css', plugins_url('css/toolbar.css', __FILE__) );
+	 
+	    if (get_option ('googlelanguagetranslator_floating_widget') == 'yes') {
+          wp_enqueue_script( 'my-toolbar-script', plugins_url('js/toolbar.js',__FILE__), array('jquery'));
+	      wp_enqueue_script( 'my-load-toolbar-script', plugins_url('js/load-toolbar.js',__FILE__), array('jquery'));
+	      wp_register_style( 'toolbar.css', plugins_url('css/toolbar.css', __FILE__) );
+		  wp_enqueue_style( 'toolbar.css' );
+		}
+	 
         wp_register_style( 'style.css', plugins_url('css/style.css', __FILE__) );
         wp_enqueue_style( 'style.css' );	
-	    wp_enqueue_style( 'toolbar.css' );
    }
     
    public function page_layout () {
@@ -262,7 +270,7 @@ class google_language_translator {
 			  if ($flag_choice_key == '1') {
 			    if (in_array($language_name,$this->languages_array)) {
                   if ( isset ( $get_flag_choices['flag-'.$language_code.''] ) ) {
-					$str.='<a id="'.$language_name.'" href="#" onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$languge_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="24" width="24" alt="'.$language_name.'"/></a>';
+					$str.='<a id="'.$language_name.'" href="#" onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$language_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="24" width="24" alt="'.$language_name.'"/></a>';
 		          } //isset
 			    } //in_array
 		      }//if
@@ -1431,6 +1439,10 @@ class google_language_translator {
 	     $get_flag_choices['flag-yo'] = 0;
 	   }
 	  
+	   if (!isset ( $get_flag_choices ['flag-zu'] ) ) {
+	     $get_flag_choices['flag-zu'] = 0;
+	   }
+	  
 	 ?>
                   <div class="flagdisplay" style="width:25%; float:left">
 					<div><input type="checkbox" name="flag_display_settings[flag-af]" value="1" <?php checked( 1,$get_flag_choices['flag-af']); ?>/> Afrikaans</div>
@@ -1890,7 +1902,7 @@ class google_language_translator {
 				  </tr>
 				  
 				  <tr>
-					<td><?php echo $_POST['googlelanguagetranslator_flags_order']; ?></td>
+					<td><?php if (isset ($_POST['googlelanguagetranslator_flags_order']) ) { echo $_POST['googlelanguagetranslator_flags_order']; } ?></td>
 				  </tr>
 	
 	

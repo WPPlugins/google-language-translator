@@ -4,8 +4,8 @@ Donate link: http://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id
 Plugin link: http://www.studio88design.com/plugins/google-language-translator
 Tags: language translator, google translator, language translate, google, google language translator, translation, translate, multi language
 Requires at least: 2.9
-Tested up to: 3.9.1
-stable tag: 4.0
+Tested up to: 4.0.1
+stable tag: 4.0.1
 
 Welcome to Google Language Translator! This plugin allows you to insert the Google Language Translator tool anywhere on your website using shortcode.
 
@@ -26,6 +26,11 @@ Settings include: inline or vertical layout, show/hide specific languages, hide/
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+4.0.1
+
+- Fixed PHP errors that were neglected in upgrade to 4.0.
+- Added conditionals to prevent scripts from loading when the floating widget is turned off. 
 
 4.0
 
