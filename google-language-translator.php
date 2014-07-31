@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 4.0.1
+Version: 4.0.2
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
@@ -97,13 +97,11 @@ class google_language_translator {
 	);
   
   public function __construct(){
-
-    register_activation_hook( __FILE__, array( $this, 'glt_activate' ) );
-
-    add_action('admin_menu',array(&$this, 'page_layout'));
+    register_activation_hook( __FILE__, array( &$this, 'glt_activate' ));
+	register_deactivation_hook( __FILE__, array( &$this, 'glt_deactivate' ));
+	add_action( 'admin_menu', array( &$this, 'add_my_admin_menus')); 
     add_action('admin_init',array(&$this, 'initialize_settings')); 
-    add_action('wp_head',array(&$this, 'load_css'));
-    add_action('admin_head',array(&$this, 'load_css'));
+	add_action('wp_head',array(&$this, 'load_css'));
     add_shortcode( 'google-translator',array(&$this, 'google_translator_shortcode'));
     add_filter('widget_text','do_shortcode');
 
@@ -113,78 +111,95 @@ class google_language_translator {
   }
   
   public function glt_activate() {
-    add_option('googlelanguagetranslator_active', 1); 
-    add_option('googlelanguagetranslator_language','en'); 
-    add_option('googlelanguagetranslator_language_option','all'); 
-    add_option('language_display_settings',array ('en' => 1));
-    add_option('googlelanguagetranslator_flags','show_flags');
-    add_option('flag_display_settings',array ('flag-en' => 1)); 
-    add_option('googlelanguagetranslator_translatebox','yes'); 
-    add_option('googlelanguagetranslator_display','Vertical'); 
-    add_option('googlelanguagetranslator_toolbar','Yes'); 
-    add_option('googlelanguagetranslator_showbranding','Yes'); 
-    add_option('googlelanguagetranslator_flags_alignment','flags_left');   
-    add_option('googlelanguagetranslator_analytics',1);
-    add_option('googlelanguagetranslator_analytics_id','');  
-    add_option('googlelanguagetranslator_css','');
-    add_option('googlelanguagetranslator_manage_translations',0);
-    add_option('googlelanguagetranslator_multilanguage',0);
-    add_option('googlelanguagetranslator_floating_widget','yes');
+    update_option('googlelanguagetranslator_active', 1); 
+    update_option('googlelanguagetranslator_language','en'); 
+    update_option('googlelanguagetranslator_language_option','all'); 
+    update_option('language_display_settings',array ('en' => 1));
+    update_option('googlelanguagetranslator_flags','show_flags');
+    update_option('flag_display_settings',array ('flag-en' => 1)); 
+    update_option('googlelanguagetranslator_translatebox','yes'); 
+    update_option('googlelanguagetranslator_display','Vertical'); 
+    update_option('googlelanguagetranslator_toolbar','Yes'); 
+    update_option('googlelanguagetranslator_showbranding','Yes'); 
+    update_option('googlelanguagetranslator_flags_alignment','flags_left');   
+    update_option('googlelanguagetranslator_analytics',1);  
+    update_option('googlelanguagetranslator_manage_translations',0);
+    update_option('googlelanguagetranslator_multilanguage',0);
+    update_option('googlelanguagetranslator_floating_widget','yes');
+	update_option('googlelanguagetranslator_flag_size','18');
   } 
   
-  public function load_css() {
-	include( plugin_dir_path( __FILE__ ) . 'css/style.php');
+  public function glt_deactivate() {
+	delete_option('googlelanguagetranslator_active'); 
+    delete_option('googlelanguagetranslator_language'); 
+    delete_option('googlelanguagetranslator_language_option'); 
+    delete_option('language_display_settings');
+    delete_option('googlelanguagetranslator_flags');
+    delete_option('flag_display_settings'); 
+    delete_option('googlelanguagetranslator_translatebox'); 
+    delete_option('googlelanguagetranslator_display'); 
+    delete_option('googlelanguagetranslator_toolbar'); 
+    delete_option('googlelanguagetranslator_showbranding'); 
+    delete_option('googlelanguagetranslator_flags_alignment');   
+    delete_option('googlelanguagetranslator_analytics');
+    delete_option('googlelanguagetranslator_manage_translations');
+    delete_option('googlelanguagetranslator_multilanguage');
+    delete_option('googlelanguagetranslator_floating_widget');
+	delete_option('googlelanguagetranslator_flag_size');
+	delete_option('googlelanguagetranslator_flags_order');
+	delete_option('googlelanguagetranslator_disable_mootools');
+	delete_option('googlelanguagetranslator_disable_modal');
+  }
+  
+  public function add_my_admin_menus(){
+    $p = add_options_page('Google Language Translator', 'Google Language Translator', 'manage_options', 'google_language_translator', array(&$this, 'page_layout_cb'));
+
+    add_action( 'load-' . $p, array(&$this, 'load_admin_js' ));
   }
 
-  public function scripts($hook_suffix) {
-    global $p;
-      if ($p == $hook_suffix) {
-		wp_enqueue_script( 'cookie.js', plugins_url('js/cookie.js',__FILE__), array('jquery'));
-        wp_enqueue_script( 'my-admin-script', plugins_url('js/admin.js',__FILE__), array('jquery'));
-	    wp_enqueue_script( 'my-flag-script', plugins_url('js/flags.js',__FILE__), array('jquery'));
-		
-		if (get_option ('googlelanguagetranslator_floating_widget') == 'yes') {
-          wp_enqueue_script( 'my-toolbar-script', plugins_url('js/toolbar.js',__FILE__), array('jquery'));
-		  wp_enqueue_script( 'my-load-toolbar-script', plugins_url('js/load-toolbar.js',__FILE__), array('jquery'));
-		  wp_register_style( 'toolbar.css', plugins_url('css/toolbar.css', __FILE__) );
-		  wp_enqueue_style( 'toolbar.css' );
-		}
-		
-		wp_enqueue_script( 'jquery-ui.js', plugins_url('js/jquery-ui.js',__FILE__), array('jquery'));
-		wp_enqueue_script( 'jquery-ui-sortable.js', plugins_url('js/jquery-ui-sortable.js',__FILE__), array('jquery'));
-		wp_enqueue_script( 'jquery-ui-widget.js', plugins_url('js/jquery-ui-widget.js',__FILE__), array('jquery'));
-		wp_enqueue_script( 'jquery-ui-mouse.js', plugins_url('js/jquery-ui-mouse.js',__FILE__), array('jquery'));
-		wp_enqueue_script( 'load_sortable_flags', plugins_url('js/load-sortable-flags.js',__FILE__), array('jquery'));
-		wp_register_style( 'jquery-ui.css', plugins_url('css/jquery-ui.css',__FILE__) );
-	    wp_register_style( 'style.css', plugins_url('css/style.css', __FILE__) );
-        wp_enqueue_style( 'style.css' );	
-		wp_enqueue_style( 'jquery-ui.css' );
-      }
-   }
+  public function load_admin_js(){
+    add_action( 'admin_enqueue_scripts', array(&$this, 'enqueue_admin_js' ));
+  }
 
-   public function flags() {
-        wp_enqueue_script( 'flags', plugins_url('js/flags.js',__FILE__), array('jquery'));
-	 
-	    if (get_option ('googlelanguagetranslator_floating_widget') == 'yes') {
-          wp_enqueue_script( 'my-toolbar-script', plugins_url('js/toolbar.js',__FILE__), array('jquery'));
-	      wp_enqueue_script( 'my-load-toolbar-script', plugins_url('js/load-toolbar.js',__FILE__), array('jquery'));
-	      wp_register_style( 'toolbar.css', plugins_url('css/toolbar.css', __FILE__) );
-		  wp_enqueue_style( 'toolbar.css' );
-		}
-	 
-        wp_register_style( 'style.css', plugins_url('css/style.css', __FILE__) );
-        wp_enqueue_style( 'style.css' );	
-   }
-    
-   public function page_layout () {
-      global $p;
-   
-      add_action( 'admin_enqueue_scripts',array(&$this, 'scripts'));
-      add_action('admin_head',array(&$this, 'load_css'));
+  public function enqueue_admin_js(){
+	wp_enqueue_script( 'my-admin-script', plugins_url('js/admin.js',__FILE__), array('jquery'));
+	wp_enqueue_script( 'my-flag-script', plugins_url('js/flags.js',__FILE__), array('jquery'));
+		
+    if (get_option ('googlelanguagetranslator_floating_widget') == 'yes') {
+      wp_enqueue_script( 'my-toolbar-script', plugins_url('js/toolbar.js',__FILE__), array('jquery'));
+      wp_enqueue_script( 'my-load-toolbar-script', plugins_url('js/load-toolbar.js',__FILE__), array('jquery'));
+	  wp_register_style( 'toolbar.css', plugins_url('css/toolbar.css', __FILE__) );
+	  wp_enqueue_style( 'toolbar.css' );
+    }
+		
+	wp_enqueue_script( 'jquery-ui.js', plugins_url('js/jquery-ui.js',__FILE__), array('jquery'));
+	wp_enqueue_script( 'jquery-ui-sortable.js', plugins_url('js/jquery-ui-sortable.js',__FILE__), array('jquery'));
+	wp_enqueue_script( 'jquery-ui-widget.js', plugins_url('js/jquery-ui-widget.js',__FILE__), array('jquery'));
+	wp_enqueue_script( 'jquery-ui-mouse.js', plugins_url('js/jquery-ui-mouse.js',__FILE__), array('jquery'));
+	wp_enqueue_script( 'load_sortable_flags', plugins_url('js/load-sortable-flags.js',__FILE__), array('jquery'));
+	wp_register_style( 'jquery-ui.css', plugins_url('css/jquery-ui.css',__FILE__) );
+    wp_register_style( 'style.css', plugins_url('css/style.css', __FILE__) );
+    wp_enqueue_style( 'style.css' );
+    wp_enqueue_style( 'jquery-ui.css' );
+  }
   
-      $p = add_options_page('Google Language Translator', 'Google Language Translator', 'manage_options', 'google_language_translator', array(&$this, 'page_layout_cb'));
-  }	
-    
+  public function flags() {
+    wp_enqueue_script( 'flags', plugins_url('js/flags.js',__FILE__), array('jquery'));
+	 
+	  if (get_option ('googlelanguagetranslator_floating_widget') == 'yes') {
+        wp_enqueue_script( 'my-toolbar-script', plugins_url('js/toolbar.js',__FILE__), array('jquery'));
+	    wp_enqueue_script( 'my-load-toolbar-script', plugins_url('js/load-toolbar.js',__FILE__), array('jquery'));
+	    wp_register_style( 'toolbar.css', plugins_url('css/toolbar.css', __FILE__) );
+		wp_enqueue_style( 'toolbar.css' );
+	  }
+	 
+    wp_register_style( 'style.css', plugins_url('css/style.css', __FILE__) );
+    wp_enqueue_style( 'style.css' );	
+  }
+  
+  public function load_css() {
+	include( plugin_dir_path( __FILE__ ) . '/css/style.php');
+  }
 
   public function google_translator_shortcode() {
     if (get_option('googlelanguagetranslator_display')=='Vertical'){
@@ -227,76 +242,49 @@ class google_language_translator {
   }
   
   public function googlelanguagetranslator_vertical(){   
+	$get_flag_choices = get_option ('flag_display_settings');
 	$new_languages_array_string = get_option('googlelanguagetranslator_flags_order');
 	$new_languages_array = explode(",",$new_languages_array_string);
 	$new_languages_array_codes = array_values($new_languages_array);
+	$new_languages_array_count = count($new_languages_array);
+	$get_flag_choices_count = count($get_flag_choices);
 	$get_language_choices = get_option ('language_display_settings');
 	$flag_width = get_option('googlelanguagetranslator_flag_size');
 	$default_language_code = get_option('googlelanguagetranslator_language');	
     $is_active = get_option ( 'googlelanguagetranslator_active' );
-    $get_flag_choices = get_option ('flag_display_settings');
 	$get_language_option = get_option('googlelanguagetranslator_language_option');
     $language_choices = $this->googlelanguagetranslator_included_languages();
     $floating_widget = get_option ('googlelanguagetranslator_floating_widget');
 	$str = '';
+
   
 	if( $is_active == 1){
 	  
 	  foreach ($get_flag_choices as $flag_choice_key) {}
 	  
 	  if ($floating_widget=='yes' && $get_language_option != 'specific') {
-	    $str.='<div id="glt-translate-trigger"><span class="notranslate">Translate &raquo;</strong></div>';
-        $str.='<div id="glt-toolbar">';
-		$str.='<ul id="sortable" class="ui-sortable">';
-	    
-	    if (empty($new_languages_array_string)) {
-		    foreach ($this->languages_array as $key=>$value) {
-		      $language_code = $key;
-		      $language_name = $value;
-			  $language_name_flag = $language_name;
-			  
-			  if ($flag_choice_key == '1') {
-                if ( isset ( $get_flag_choices['flag-'.$language_code.''] ) ) {
-				  $str.='<a id="'.$language_name.'" href="#" onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$languge_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="24" width="24" alt="'.$language_name.'"/></a>';
-				}//isset
-		      } //$key
-			}//foreach
-	    } else {
-			foreach ($new_languages_array_codes as $value) {
-		      $language_name = $value;
-			  $language_code = array_search ($language_name,$this->languages_array);
-			  $language_name_flag = $language_name;
-			  
-			  if ($flag_choice_key == '1') {
-			    if (in_array($language_name,$this->languages_array)) {
-                  if ( isset ( $get_flag_choices['flag-'.$language_code.''] ) ) {
-					$str.='<a id="'.$language_name.'" href="#" onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$language_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="24" width="24" alt="'.$language_name.'"/></a>';
-		          } //isset
-			    } //in_array
-		      }//if
-	        }//foreach
-		}
-		$str.='</ul>';
-        $str.='</div>';
+		$str.='<div id="glt-translate-trigger"><span class="notranslate">Translate &raquo;</span></div>';
+        $str.='<div id="glt-toolbar"></div>';
 	  } //endif $floating_widget
 	  
 	  $str.='<div id="flags">';
 	  $str.='<ul id="sortable" class="ui-sortable" style="float:left">';
 	  
-	    if (empty($new_languages_array_string)) {
+	    if ((empty($new_languages_array_string)) || ($new_languages_array_count != $get_flag_choices_count)) {
 		    foreach ($this->languages_array as $key=>$value) {
 		      $language_code = $key;
 		      $language_name = $value;
-			  $language_name_flag = $language_name;
+		      $language_name_flag = $language_name;
 			  
 			  if ($flag_choice_key == '1') {
                 if ( isset ( $get_flag_choices['flag-'.$language_code.''] ) ) {				  
-				  $str.='<a id="'.$language_name.'" onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$language_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="'.$flag_width.'" width="'.$flag_width.'" alt="'.$language_name.'"/></a>';
+				  $str.='<li id="'.$language_name.'"><a onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$language_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="'.$flag_width.'" width="'.$flag_width.'" alt="'.$language_name.'"/></a></li>';
 			    }
 		      } //$key
 			}//foreach
 	    } else {
 			foreach ($new_languages_array_codes as $value) {
+
 		      $language_name = $value;
 			  $language_code = array_search ($language_name,$this->languages_array);
 			  $language_name_flag = $language_name;
@@ -304,7 +292,7 @@ class google_language_translator {
 			  if ($flag_choice_key == '1') {
 			    if (in_array($language_name,$this->languages_array)) {
                   if ( isset ( $get_flag_choices['flag-'.$language_code.''] ) ) {
-					$str.='<a id="'.$language_name.'" onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$language_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="'.$flag_width.'" width="'.$flag_width.'" alt="'.$flag_width.'"/></a>';
+					$str.='<li id="'.$language_name.'"><a onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$language_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="'.$flag_width.'" width="'.$flag_width.'" alt="'.$flag_width.'"/></a></li>';
 		          } //isset
 			    } //in_array
 		      }//flag_choice_key
@@ -313,7 +301,7 @@ class google_language_translator {
 	  
       $str.='</ul>';
 	  $str.='</div>';
-		  
+
 		$is_multilanguage = get_option('googlelanguagetranslator_multilanguage');
 		$auto_display = ', autoDisplay: false';
 
@@ -339,14 +327,16 @@ class google_language_translator {
   } // End glt_vertical
   
   public function googlelanguagetranslator_horizontal(){
-    $new_languages_array_string = get_option('googlelanguagetranslator_flags_order');
+    $get_flag_choices = get_option ('flag_display_settings');
+	$new_languages_array_string = get_option('googlelanguagetranslator_flags_order');
 	$new_languages_array = explode(",",$new_languages_array_string);
 	$new_languages_array_codes = array_values($new_languages_array);
+	$new_languages_array_count = count($new_languages_array);
+	$get_flag_choices_count = count($get_flag_choices);
 	$get_language_choices = get_option ('language_display_settings');
 	$flag_width = get_option('googlelanguagetranslator_flag_size');
 	$default_language_code = get_option('googlelanguagetranslator_language');	
     $is_active = get_option ( 'googlelanguagetranslator_active' );
-    $get_flag_choices = get_option ('flag_display_settings');
 	$get_language_option = get_option('googlelanguagetranslator_language_option');
     $language_choices = $this->googlelanguagetranslator_included_languages();
     $floating_widget = get_option ('googlelanguagetranslator_floating_widget');
@@ -356,28 +346,28 @@ class google_language_translator {
 	  foreach ($get_flag_choices as $flag_choice_key) {}
 	  
 	  if ($floating_widget=='yes' && $get_language_option != 'specific') {
-	    $str.='<div id="glt-translate-trigger"><span class="notranslate">Translate &raquo;</strong></div>';
-        $str.='<div id="glt-toolbar">';
-		$str.='<ul id="sortable" class="ui-sortable" style="float:left">';
-	    
-	    if (empty($new_languages_array_string)) {
-	    
+		$str.='<div id="glt-translate-trigger"><span class="notranslate">Translate &raquo;</span></div>';
+        $str.='<div id="glt-toolbar"></div>';
+	  } //endif $floating_widget
+
+	  $str.='<div id="flags">';
+	  $str.='<ul id="sortable" class="ui-sortable" style="float:left">';
+	  
+	    if ((empty($new_languages_array_string)) || ($new_languages_array_count != $get_flag_choices_count)) {
 		    foreach ($this->languages_array as $key=>$value) {
 		      $language_code = $key;
 		      $language_name = $value;
-			  $language_name_flag = $language_name;
+		      $language_name_flag = $language_name;
 			  
 			  if ($flag_choice_key == '1') {
-                if ( isset ( $get_flag_choices['flag-'.$language_code.''] ) ) {
-				  $str.='<a id="'.$language_name.'" href="#" onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$languge_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="24" width="24" alt="'.$language_name.'"/></a>';
+                if ( isset ( $get_flag_choices['flag-'.$language_code.''] ) ) {				  
+				  $str.='<li id="'.$language_name.'"><a onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$language_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="'.$flag_width.'" width="'.$flag_width.'" alt="'.$language_name.'"/></a></li>';
 			    }
 		      } //$key
 			}//foreach
-			  
-			 
-	    } elseif (!empty($new_languages_array_string)) {
-		
+	    } else {
 			foreach ($new_languages_array_codes as $value) {
+
 		      $language_name = $value;
 			  $language_code = array_search ($language_name,$this->languages_array);
 			  $language_name_flag = $language_name;
@@ -385,47 +375,12 @@ class google_language_translator {
 			  if ($flag_choice_key == '1') {
 			    if (in_array($language_name,$this->languages_array)) {
                   if ( isset ( $get_flag_choices['flag-'.$language_code.''] ) ) {
-				    $str.='<a id="'.$language_name.'" href="#" onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$languge_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="24" width="24" alt="'.$language_name.'"/></a>';
-			      }
-		        } //$in_array
-			  } //$key
-		    }//foreach
-	    }//empty
-	  
-		$str.='</ul>';
-        $str.='</div>';
-	  }
-
-	  $str.='<div id="flags">';
-	  $str.='<ul id="sortable" class="ui-sortable">';
-	    
-	    if (empty($new_languages_array_string)) {
-	    
-		    foreach ($this->languages_array as $key=>$value) {
-		      $language_code = $key;
-		      $language_name = $value;
-			  $language_name_flag = $language_name;
-			  
-			  if ($flag_choice_key == '1') {
-                if ( isset ( $get_flag_choices['flag-'.$language_code.''] ) ) {
-				  $str.='<a id="'.$language_name.'" onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$language_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="'.$flag_width.'" width="'.$flag_width.'" alt="'.$language_name.'"/></a>';
-			    }
-		      } //$key
-			}//foreach
-	    } elseif (!empty($new_languages_array_string)) {
-		
-			foreach ($new_languages_array_codes as $value) {
-		      $language_name = $value;
-			  $language_code = array_search ($language_name,$this->languages_array);
-			  $language_name_flag = $language_name;
-			  
-			  if ($flag_choice_key == '1') {
-                if ( isset ( $get_flag_choices['flag-'.$language_code.''] ) ) {
-				  $str.='<a id="'.$language_name.'" onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$language_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="'.$flag_width.'" width="'.$flag_width.'" alt="'.$language_name.'"/></a>';
-		       } //isset
-		    }//$flag_choice_key
-	      }//foreach
-		}//elseif
+					$str.='<li id="'.$language_name.'"><a onclick="doGoogleLanguageTranslator(\''.$default_language_code.'|'.$language_code.'\'); return false;" title="'.$language_name.'" class="notranslate flag '.$language_code.'"><img class="flagimg" src="'.plugins_url().'/google-language-translator/images/flags24/'.$language_name_flag.'.png" height="'.$flag_width.'" width="'.$flag_width.'" alt="'.$flag_width.'"/></a></li>';
+		          } //isset
+			    } //in_array
+		      }//flag_choice_key
+	        }//foreach
+		}//else
 	  
       $str.='</ul>';
 	  $str.='</div>';
@@ -1100,348 +1055,25 @@ class google_language_translator {
 	}  
 
     public function flag_display_settings_cb() {
-	  $defaults = array(
-        'flag-en' => 1
-      );
-	  
+	  $get_flag_choices = get_option ('flag_display_settings');
+	  $default_language_code = get_option ('googlelanguagetranslator_language');
 	  $option_name = 'flag_display_settings' ;
-      $new_value = $defaults;
-
-      if ( get_option( $option_name ) === false ) {
-
-      // The option does not exist, so we update it.
-      update_option( $option_name, $new_value );
-	  } 
-	  
-	  $get_flag_choices = get_option (''.$option_name.'');
-	  
-	  if (!isset ( $get_flag_choices ['flag-af'] ) ) {
-	    $get_flag_choices['flag-af'] = 0;
+      $new_value = array('flag-'.$default_language_code.'' => 1);
+      
+	  foreach ($this->languages_array as $key => $value) {
+		$language_code = $key;
+		
+		if (!isset ( $get_flag_choices ['flag'-$language_code] ) ) {
+	      $get_flag_choices ['flag'-$language_code] == 0;
+		}
 	  }
 	  
-	   if (!isset ( $get_flag_choices ['flag-sq'] ) ) {
-	    $get_flag_choices['flag-sq'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ar'] ) ) {
-	    $get_flag_choices['flag-ar'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-hy'] ) ) {
-	    $get_flag_choices['flag-hy'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-az'] ) ) {
-	    $get_flag_choices['flag-az'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-eu'] ) ) {	
-	    $get_flag_choices['flag-eu'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-be'] ) ) {
-	    $get_flag_choices['flag-be'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-bn'] ) ) {
-		$get_flag_choices['flag-bn'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-bs'] ) ) {
-		 $get_flag_choices['flag-bs'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-bg'] ) ) { 
-		 $get_flag_choices['flag-bg'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ca'] ) ) { 
-	     $get_flag_choices['flag-ca'] = 0;	 
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ceb'] ) ) {
-		 $get_flag_choices['flag-ceb'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-zh-CN'] ) ) {
-		 $get_flag_choices['flag-zh-CN'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-zh-TW'] ) ) {
-	     $get_flag_choices['flag-zh-TW'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-hr'] ) ) {
-	     $get_flag_choices['flag-hr'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-cs'] ) ) {
-	     $get_flag_choices['flag-cs'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-da'] ) ) {
-	     $get_flag_choices['flag-da'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-nl'] ) ) {
-	     $get_flag_choices['flag-nl'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-en'] ) ) {
-	   $get_flag_choices['flag-en'] = 1; 
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-eo'] ) ) {
-	     $get_flag_choices['flag-eo'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-et'] ) ) {
-	     $get_flag_choices['flag-et'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-tl'] ) ) {
-	     $get_flag_choices['flag-tl'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-fi'] ) ) {
-	     $get_flag_choices['flag-fi'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-fr'] ) ) {
-	     $get_flag_choices['flag-fr'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-gl'] ) ) {
-	     $get_flag_choices['flag-gl'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ka'] ) ) {
-	     $get_flag_choices['flag-ka'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-de'] ) ) {
-	     $get_flag_choices['flag-de'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-el'] ) ) {
-	     $get_flag_choices['flag-el'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-gu'] ) ) {
-	     $get_flag_choices['flag-gu'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ht'] ) ) {
-	     $get_flag_choices['flag-ht'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ha'] ) ) {
-	     $get_flag_choices['flag-ha'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-iw'] ) ) {
-	     $get_flag_choices['flag-iw'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-hi'] ) ) {
-	     $get_flag_choices['flag-hi'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-hmn'] ) ) {
-	     $get_flag_choices['flag-hmn'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-hu'] ) ) {
-	     $get_flag_choices['flag-hu'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-is'] ) ) {
-	     $get_flag_choices['flag-is'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ig'] ) ) {
-	     $get_flag_choices['flag-ig'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-id'] ) ) {
-	     $get_flag_choices['flag-id'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ga'] ) ) {
-	     $get_flag_choices['flag-ga'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-it'] ) ) {
-	     $get_flag_choices['flag-it'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ja'] ) ) {
-	     $get_flag_choices['flag-ja'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-jw'] ) ) {
-	     $get_flag_choices['flag-jw'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-kn'] ) ) {
-	     $get_flag_choices['flag-kn'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-km'] ) ) {
-	     $get_flag_choices['flag-km'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ko'] ) ) {
-	     $get_flag_choices['flag-ko'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-lo'] ) ) {
-	     $get_flag_choices['flag-lo'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-la'] ) ) {
-	     $get_flag_choices['flag-la'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-lv'] ) ) {
-	     $get_flag_choices['flag-lv'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-lt'] ) ) {
-	     $get_flag_choices['flag-lt'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-mk'] ) ) {
-	     $get_flag_choices['flag-mk'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ms'] ) ) {
-	     $get_flag_choices['flag-ms'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-mt'] ) ) {
-	     $get_flag_choices['flag-mt'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-mi'] ) ) {
-	     $get_flag_choices['flag-mi'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-mr'] ) ) {
-	     $get_flag_choices['flag-mr'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-mn'] ) ) {
-	     $get_flag_choices['flag-mn'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ne'] ) ) {
-	     $get_flag_choices['flag-ne'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-no'] ) ) {
-	     $get_flag_choices['flag-no'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-fa'] ) ) {
-	     $get_flag_choices['flag-fa'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-pl'] ) ) {
-	     $get_flag_choices['flag-pl'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-pt'] ) ) {
-	     $get_flag_choices['flag-pt'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-pa'] ) ) {
-	     $get_flag_choices['flag-pa'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ro'] ) ) {
-	     $get_flag_choices['flag-ro'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ru'] ) ) {
-	     $get_flag_choices['flag-ru'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-sr'] ) ) {
-	     $get_flag_choices['flag-sr'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-sk'] ) ) {
-	     $get_flag_choices['flag-sk'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-sl'] ) ) {
-	     $get_flag_choices['flag-sl'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-so'] ) ) {
-	     $get_flag_choices['flag-so'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-so'] ) ) {
-	     $get_flag_choices['flag-so'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-es'] ) ) {
-	     $get_flag_choices['flag-es'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-sw'] ) ) {
-	     $get_flag_choices['flag-sw'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-sv'] ) ) {
-	     $get_flag_choices['flag-sv'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ta'] ) ) {
-	     $get_flag_choices['flag-ta'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-te'] ) ) {
-	     $get_flag_choices['flag-te'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-th'] ) ) {
-	     $get_flag_choices['flag-th'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-tr'] ) ) {
-	     $get_flag_choices['flag-tr'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-uk'] ) ) {
-	     $get_flag_choices['flag-uk'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-ur'] ) ) {
-	     $get_flag_choices['flag-ur'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-vi'] ) ) {
-	     $get_flag_choices['flag-vi'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-cy'] ) ) {
-	     $get_flag_choices['flag-cy'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-yi'] ) ) {
-	     $get_flag_choices['flag-yi'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-yo'] ) ) {
-	     $get_flag_choices['flag-yo'] = 0;
-	   }
-	  
-	   if (!isset ( $get_flag_choices ['flag-zu'] ) ) {
-	     $get_flag_choices['flag-zu'] = 0;
-	   }
+      if ( get_option( $option_name ) == false ) {
+        // The option does not exist, so we update it.
+        update_option( $option_name, $new_value );
+	  } 
+	  
+	  $get_flag_choices = get_option (''.$option_name.'');	
 	  
 	 ?>
                   <div class="flagdisplay" style="width:25%; float:left">
@@ -1689,7 +1321,7 @@ class google_language_translator {
   public function googlelanguagetranslator_flag_size_cb() {
 	
 	$option_name = 'googlelanguagetranslator_flag_size' ;
-    $new_value = '16px';
+    $new_value = '18';
 
       if ( get_option( $option_name ) === false ) {
 
@@ -1700,11 +1332,11 @@ class google_language_translator {
 	  $options = get_option (''.$option_name.''); ?>
 
           <select name="googlelanguagetranslator_flag_size" id="googlelanguagetranslator_flag_size" style="width:110px;">
-             <option value="16px" <?php if($options=='16px'){echo "selected";}?>>16px</option>
-			 <option value="18px" <?php if($options=='18px'){echo "selected";}?>>18px</option>
-             <option value="20px" <?php if($options=='20px'){echo "selected";}?>>20px</option>
-			 <option value="22px" <?php if($options=='22px'){echo "selected";}?>>22px</option>
-             <option value="24px" <?php if($options=='24px'){echo "selected";}?>>24px</option>
+             <option value="16" <?php if($options=='16'){echo "selected";}?>>16px</option>
+			 <option value="18" <?php if($options=='18'){echo "selected";}?>>18px</option>
+             <option value="20" <?php if($options=='20'){echo "selected";}?>>20px</option>
+			 <option value="22" <?php if($options=='22'){echo "selected";}?>>22px</option>
+             <option value="24" <?php if($options=='24'){echo "selected";}?>>24px</option>
           </select> 
   <?php }
   
@@ -1774,7 +1406,8 @@ class google_language_translator {
       echo $html; 
   }
 
-  public function page_layout_cb() { ?>
+  public function page_layout_cb() { 
+    include( plugin_dir_path( __FILE__ ) . '/css/style.php'); ?>
         <div class="wrap">
 	      <div id="icon-options-general" class="icon32"></div>
 	        <h2><span class="notranslate">Google Language Translator</span></h2>
@@ -1898,7 +1531,7 @@ class google_language_translator {
 		      <h3 class="notranslate">Preview</h3>
 			    <table style="width:100%">
 		          <tr>
-					<td style="box-sizing:border-box; -webkit-box-sizing:border-box; -moz-box-sizing:border-box; padding:15px 15px; margin:0px"><span style="color:red; font-weight:bold" class="notranslate">(New!)</span><span class="notranslate"> Drag &amp; drop flags to change their position.</span><br/><br/><?php echo do_shortcode('[google-translator]'); ?><p class="hello"><span class="notranslate">Translated text:</span> &nbsp; <span>Hello</span></p></td>
+					<td style="box-sizing:border-box; -webkit-box-sizing:border-box; -moz-box-sizing:border-box; padding:15px 15px; margin:0px"><span style="color:red; font-weight:bold" class="notranslate">(New!)</span><span class="notranslate"> Drag &amp; drop flags to change their position.<br/><br/>(Note: flag order resets when flags are added/removed)</span><br/><br/><?php echo do_shortcode('[google-translator]'); ?><p class="hello"><span class="notranslate">Translated text:</span> &nbsp; <span>Hello</span></p></td>
 				  </tr>
 				  
 				  <tr>
