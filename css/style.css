@@ -19,6 +19,9 @@ select.goog-te-combo {
 #flags li {
   float:left;
   margin-bottom:0;
+  padding:0;
+  border:none;
+  list-style:none;
 }
 
 #flags a {

@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 4.0.2
+Version: 4.0.3
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
@@ -112,8 +112,8 @@ class google_language_translator {
   
   public function glt_activate() {
     update_option('googlelanguagetranslator_active', 1); 
-    update_option('googlelanguagetranslator_language','en'); 
-    update_option('googlelanguagetranslator_language_option','all'); 
+	update_option('googlelanguagetranslator_language','en'); 
+	update_option('googlelanguagetranslator_language_option','all'); 
     update_option('language_display_settings',array ('en' => 1));
     update_option('googlelanguagetranslator_flags','show_flags');
     update_option('flag_display_settings',array ('flag-en' => 1)); 
@@ -131,8 +131,8 @@ class google_language_translator {
   
   public function glt_deactivate() {
 	delete_option('googlelanguagetranslator_active'); 
-    delete_option('googlelanguagetranslator_language'); 
-    delete_option('googlelanguagetranslator_language_option'); 
+	delete_option('googlelanguagetranslator_language'); 
+	delete_option('googlelanguagetranslator_language_option'); 
     delete_option('language_display_settings');
     delete_option('googlelanguagetranslator_flags');
     delete_option('flag_display_settings'); 
