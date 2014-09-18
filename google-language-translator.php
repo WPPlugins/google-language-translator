@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 4.0.4
+Version: 4.0.5
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.studio88design.com/
@@ -27,6 +27,7 @@ class google_language_translator {
     add_shortcode( 'glt', array(&$this, 'google_translator_menu_language'));
     add_filter('widget_text','do_shortcode');
     add_filter('walker_nav_menu_start_el', array(&$this,'menu_shortcodes') , 10 , 2);
+	add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), array(&$this, 'glt_settings_link') );
   
     if (!is_admin()) {
       add_action('init',array(&$this, 'flags'));
@@ -75,6 +76,13 @@ class google_language_translator {
     delete_option('googlelanguagetranslator_floating_widget','yes');
     delete_option('googlelanguagetranslator_flag_size','18');
     delete_option('googlelanguagetranslator_flags_order','');
+  }
+  
+  public function glt_settings_link ( $links ) {
+    $settings_link = array(
+      '<a href="' . admin_url( 'options-general.php?page=google_language_translator' ) . '">Settings</a>',
+    );
+   return array_merge( $links, $settings_link );
   }
   
   public function add_my_admin_menus(){
@@ -198,14 +206,16 @@ class google_language_translator {
 
         if ($is_multilanguage == 1) {
           $multilanguagePage = ', multilanguagePage:true';
-          $str.='<script type="text/javascript">     
+		  $str.='<div id="glt-footer"><div id="google_language_translator"></div></div><script type="text/javascript">     
             function GoogleLanguageTranslatorInit() { new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\''.$language_choices . ($layout=='Horizontal' ? $horizontal_layout : '') .  $auto_display . $multilanguagePage . $this->analytics().'}, \'google_language_translator\');}</script><script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>';
+		  $str.='';
         echo $str;
 
 	} elseif ($is_multilanguage == 0) {		  
 		
-        $str.='<script type="text/javascript">     
+		  $str.='<div id="glt-footer"><div id="google_language_translator"></div></div><script type="text/javascript">     
           function GoogleLanguageTranslatorInit() { new google.translate.TranslateElement({pageLanguage: \''.get_option('googlelanguagetranslator_language').'\''.$language_choices . ($layout=='Horizontal' ? $horizontal_layout : '') . $auto_display . $this->analytics().'}, \'google_language_translator\');}</script><script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit"></script>';
+		$str.='';
 	echo $str;
 	} 
   }

@@ -1,3 +1,8 @@
+#glt-footer,
+#glt-footer #google_language_translator {
+    display:none !important;
+}
+
 select.goog-te-combo { 
   width:143px !important;
   background:#fff;
@@ -29,6 +34,7 @@ select.goog-te-combo {
 #flags li:before {
   content:none !important;
   border:none !important;
+  background:none !important;
 }
 
 #flags a {
@@ -109,7 +115,11 @@ span.goog-branding {
     float: right;
 }
 
-.goog-logo-link, .goog-logo-link:link, .goog-logo-link:visited, .goog-logo-link:hover, .goog-logo-link:active {
+.goog-logo-link, 
+.goog-logo-link:link, 
+.goog-logo-link:visited, 
+.goog-logo-link:hover, 
+.goog-logo-link:active {
     font-size: 12px;
     font-weight: bold;
     color: rgb(68, 68, 68);
