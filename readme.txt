@@ -5,7 +5,7 @@ Plugin link: http://www.wp-studio.net/how-it-works
 Tags: language translator, google translator, language translate, google, google language translator, translation, translate, multi language
 Requires at least: 2.9
 Tested up to: 4.0
-stable tag: 4.0.7
+stable tag: 4.0.8
 
 Welcome to Google Language Translator! This plugin allows you to insert the Google Language Translator tool anywhere on your website using shortcode.
 
@@ -45,6 +45,9 @@ Q: Can I exclude certain areas of my website from being translated?
 A: Yes! Add the "notranslate" class to the HTML element containing your text. For example, the following text will be excluded from translation: <span class="notranslate">Hello World!</span>  
 
 == Changelog ==
+
+4.0.8
+- Fixed the small syntax issue related to the Google Analytics tracking number - it was another cause of the language box not displaying.
 
 4.0.7
 - Fixed a CSS error in the settings panel display.
