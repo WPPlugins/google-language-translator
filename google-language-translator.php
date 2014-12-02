@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 4.0.8
+Version: 4.0.9
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.wp-studio.net/
@@ -291,8 +291,6 @@ class google_language_translator {
       //echo 'true';
     endif;
 	
-	
-	
     $default_language = get_option('googlelanguagetranslator_language');
     $language_choices = $this->googlelanguagetranslator_included_languages();
     $get_language_option = get_option('googlelanguagetranslator_language_option');
@@ -343,10 +341,7 @@ class google_language_translator {
 	  }
         });
 
-        
-	var glt_id = 'google_language_translator';
-
-        if ($ ("#" + glt_id).length == 0) {
+        if ($ ("body > #google_language_translator").length == 0) {
           $("#glt-footer").html("<div id='google_language_translator'></div>");
         }
       });
@@ -355,16 +350,16 @@ class google_language_translator {
     <?php
 
     if( $is_active == 1) {
-	  if ($shortcode_started != 'true') {
-	  
+	    
       foreach ($get_flag_choices as $flag_choice_key) {}
 	  
-	if ($floating_widget=='yes' && $get_language_option != 'specific' && !is_admin()) {
+	if ($floating_widget=='yes' && $get_language_option != 'specific') {
 	  $str.='<div id="glt-translate-trigger"><span class="notranslate">Translate &raquo;</span></div>';
           $str.='<div id="glt-toolbar"></div>';
 	} //endif $floating_widget
-	  
-    $str.='<div id="flags" style="display:none">';
+
+    if ($shortcode_started != 'true') {  
+        $str.='<div id="flags" style="display:none">';
 	$str.='<ul id="sortable" class="ui-sortable">';	  
 	  
 	  if ((empty($new_languages_array_string)) || ($new_languages_array_count != $get_flag_choices_count)) {
@@ -477,11 +472,6 @@ class google_language_translator {
 	  
 	  foreach ($get_flag_choices as $flag_choice_key) {}
 	  
-	  if ($floating_widget=='yes' && $get_language_option != 'specific') {
-		$str.='<div id="glt-translate-trigger"><span class="notranslate">Translate &raquo;</span></div>';
-        $str.='<div id="glt-toolbar"></div>';
-	  } //endif $floating_widget
-	  
 	    $str.='<div id="flags" class="size'.$flag_width.'">';
 	    $str.='<ul id="sortable" class="ui-sortable" style="float:left">';
 	  
@@ -518,7 +508,7 @@ class google_language_translator {
   } // End glt_vertical
   
   public function googlelanguagetranslator_horizontal(){
-	$shortcode_started = true;
+    $shortcode_started = true;
     $get_flag_choices = get_option ('flag_display_settings');
     $new_languages_array_string = get_option('googlelanguagetranslator_flags_order');
     $new_languages_array = explode(",",$new_languages_array_string);
@@ -536,13 +526,7 @@ class google_language_translator {
   
     if( $is_active == 1) {
 	  foreach ($get_flag_choices as $flag_choice_key) {}
-	  
-	  if ($floating_widget=='yes' && $get_language_option != 'specific') { 
-        
-	    $str.='<div id="glt-translate-trigger"><span class="notranslate">Translate &raquo;</span></div>';
-        $str.='<div id="glt-toolbar"></div>';
-	  } //endif $floating_widget
-
+	 
 	    $str.='<div id="flags" class="size'.$flag_width.'">';
 	    $str.='<ul id="sortable" class="ui-sortable" style="float:left">';
 	  
