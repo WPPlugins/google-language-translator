@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 5.0.03
+Version: 5.0.04
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.wp-studio.net/
@@ -937,7 +937,7 @@ class google_language_translator {
 					  </tr>
 					  
 					  <tr class="notranslate">
-				        <td class="choose_flags_intro">Show flag images?<br/>(Display up to 81 flags above the translator)</td>
+				        <td class="choose_flags_intro">Show flag images?<br/>(Display up to 91 flags above the translator)</td>
 						<td class="choose_flags_intro"><?php $this->googlelanguagetranslator_flags_cb(); ?></td>
 					  </tr>
 					  
