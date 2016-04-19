@@ -2,7 +2,7 @@
 /*
 Plugin Name: Google Language Translator
 Plugin URI: http://www.studio88design.com/plugins/google-language-translator
-Version: 5.0.05
+Version: 5.0.06
 Description: The MOST SIMPLE Google Translator plugin.  This plugin adds Google Translator to your website by using a single shortcode, [google-translator]. Settings include: layout style, hide/show specific languages, hide/show Google toolbar, and hide/show Google branding. Add the shortcode to pages, posts, and widgets.
 Author: Rob Myrick
 Author URI: http://www.wp-studio.net/
@@ -147,7 +147,9 @@ class google_language_translator {
     add_option('googlelanguagetranslator_floating_widget','yes');
     add_option('googlelanguagetranslator_flag_size','18');
     add_option('googlelanguagetranslator_flags_order','');
-    add_option('googlelanguagetranslator_english_flag_choice_cb','');
+    add_option('googlelanguagetranslator_english_flag_choice','');
+    add_option('googlelanguagetranslator_spanish_flag_choice','');
+    add_option('googlelanguagetranslator_portuguese_flag_choice','');
     delete_option('googlelanguagetranslator_manage_translations',0);
   } 
   
@@ -170,6 +172,9 @@ class google_language_translator {
     delete_option('googlelanguagetranslator_floating_widget','yes');
     delete_option('googlelanguagetranslator_flag_size','18');
     delete_option('googlelanguagetranslator_flags_order','');
+    delete_option('googlelanguagetranslator_english_flag_choice','');
+    delete_option('googlelanguagetranslator_spanish_flag_choice','');
+    delete_option('googlelanguagetranslator_portuguese_flag_choice','');
   }
   
   public function glt_settings_link ( $links ) {
@@ -1204,7 +1209,7 @@ class google_language_translator {
 				  </tr>
 				  
 				  <tr>
-					<td><?php if (isset ($_POST['googlelanguagetranslator_flags_order']) ) { echo $_POST['googlelanguagetranslator_flags_order']; } ?></td>
+					<td></td>
 				  </tr>
 	
 	
